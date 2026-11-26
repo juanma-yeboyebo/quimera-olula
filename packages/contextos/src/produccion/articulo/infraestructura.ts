@@ -4,11 +4,15 @@ import { comoBooleano } from "../comun/dominio.ts";
 import {
     CambiosFabricacion,
     ComponenteFabricacion,
+    DeleteComponente,
     FabricacionArticulo,
     GetFabricacionArticulo,
     GetFabricacionArticulos,
+    ModeloComponente,
+    PatchComponente,
     PatchFabricacionArticulo,
     PatchTareaComponente,
+    PostComponente,
 } from "./diseño.ts";
 
 /**
@@ -88,4 +92,28 @@ export const patchTareaComponente: PatchTareaComponente = async (id, componenteI
         `${url(id)}/componente/${encodeURIComponent(componenteId)}`,
         { tarea_proceso_id: tareaProcesoId || null },
         "Error al asignar la tarea al componente");
+};
+
+export const componenteAApi = (c: ModeloComponente): { componente_articulo_id: string; cantidad: number } => ({
+    componente_articulo_id: c.componenteArticuloId,
+    cantidad: Number(c.cantidad),
+});
+
+const urlComponente = (id: string, componenteId: string) =>
+    `${url(id)}/componente/${encodeURIComponent(componenteId)}`;
+
+/** Con el plugin `articulos_compuestos` activo. */
+export const postComponente: PostComponente = async (id, componente) => {
+    await RestAPI.post(`${url(id)}/componente`, componenteAApi(componente), "Error al crear el componente");
+};
+
+/** Con el plugin `articulos_compuestos` activo. Conserva la tarea de consumo. */
+export const patchComponente: PatchComponente = async (id, componenteId, componente) => {
+    await RestAPI.patch(`${urlComponente(id, componenteId)}/cambiar`, componenteAApi(componente),
+        "Error al cambiar el componente");
+};
+
+/** Con el plugin `articulos_compuestos` activo. */
+export const deleteComponente: DeleteComponente = async (id, componenteId) => {
+    await RestAPI.delete(urlComponente(id, componenteId), "Error al borrar el componente");
 };
