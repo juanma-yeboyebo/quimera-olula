@@ -1,3 +1,4 @@
+import { QIcono } from "@olula/componentes/atomos/qicono.tsx";
 import { EmitirEvento } from "@olula/lib/diseño.ts";
 import { CategoriaReglas } from "../../diseño.ts";
 import { AccionesCategoria } from "./Acciones.tsx";
@@ -31,7 +32,12 @@ export const Categoria = ({
           : undefined
       }
     >
-      <h3>{categoria.descripcion}</h3>
+      <h3>
+        {categoria.reglas.length > 0 && (
+          <QIcono nombre="derecha" tamaño="sm" />
+        )}
+        {categoria.descripcion}
+      </h3>
       {categoria.reglas.length === 0 && (
         <AccionesCategoria
           categoria={categoria}

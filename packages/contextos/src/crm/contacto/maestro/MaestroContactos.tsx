@@ -1,3 +1,4 @@
+import { puede } from "@olula/lib/dominio.ts";
 import { QBoton } from "@olula/componentes/atomos/qboton.tsx";
 import { useMaquina } from "@olula/componentes/hook/useMaquina.js";
 import { Listado } from "@olula/componentes/maestro/Listado.js";
@@ -47,11 +48,13 @@ export const MaestroContactos = () => {
               seleccionada={ctx.contactos.activo}
               renderAcciones={() => (
                 <div className="maestro-botones">
-                  <QBoton
-                    onClick={() => emitir("creacion_de_contacto_solicitada")}
-                  >
-                    {t("contacto.nuevo")}
-                  </QBoton>
+                  {puede("crm.contacto.crear") && (
+                    <QBoton
+                      onClick={() => emitir("creacion_de_contacto_solicitada")}
+                    >
+                      {t("contacto.nuevo")}
+                    </QBoton>
+                  )}
                 </div>
               )}
               onSeleccion={(payload) =>

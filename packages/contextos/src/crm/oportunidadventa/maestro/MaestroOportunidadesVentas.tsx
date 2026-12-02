@@ -4,7 +4,7 @@ import { Listado } from "@olula/componentes/maestro/Listado.js";
 import { MaestroDetalle } from "@olula/componentes/maestro/MaestroDetalle.tsx";
 import { getMetaFiltroDefecto } from "@olula/componentes/maestro/maestroFiltros/MaestroFiltrosActivoControlado.js";
 import type { ClausulaFiltro, Filtro, Orden } from "@olula/lib/diseño.ts";
-import { criteriaDefecto } from "@olula/lib/dominio.ts";
+import { criteriaDefecto, puede } from "@olula/lib/dominio.ts";
 import { listaActivaEntidadesInicial } from "@olula/lib/ListaActivaEntidades.js";
 import { getUrlParams, useUrlParams } from "@olula/lib/url-params.js";
 import { useEffect, useMemo, useState } from "react";
@@ -212,11 +212,13 @@ export const MaestroOportunidades = () => {
               seleccionada={ctx.oportunidades.activo}
               renderAcciones={() => (
                 <div className="maestro-botones">
-                  <QBoton
-                    onClick={() => emitir("creacion_de_oportunidad_solicitada")}
-                  >
-                    {t("oportunidadventa.nueva")}
-                  </QBoton>
+                  {puede("crm.oportunidad_venta.crear") && (
+                    <QBoton
+                      onClick={() => emitir("creacion_de_oportunidad_solicitada")}
+                    >
+                      {t("oportunidadventa.nueva")}
+                    </QBoton>
+                  )}
                 </div>
               )}
               onSeleccion={(payload) =>
