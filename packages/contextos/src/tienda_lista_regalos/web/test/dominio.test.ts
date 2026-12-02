@@ -6,7 +6,6 @@ import {
     metadatosFichaLinea,
     rutaLineaLista,
     textoDistintivoLinea,
-    textoPendiente,
 } from "#/tienda_lista_regalos/web/dominio.ts";
 import { FichaLineaLista, LineaListaRegalos } from "#/tienda_lista_regalos/web/diseño.ts";
 
@@ -34,11 +33,7 @@ const ficha = (parcial: Partial<FichaLineaLista> = {}): FichaLineaLista => ({
     ...parcial,
 });
 
-describe("[lista_regalos-web-lista-02] La tarjeta muestra «Quedan <pendiente> de <cantidad>» y, sin pendiente, «Regalado»", () => {
-    test("lista_regalos_web_lista_02_texto_de_pendiente", () => {
-        expect(textoPendiente(linea())).toBe("Quedan 2 de 3");
-    });
-
+describe("[lista_regalos-web-lista-02] Sin pendiente, la tarjeta se marca «Regalado»", () => {
     test("lista_regalos_web_lista_02_con_pendiente_no_esta_regalada", () => {
         expect(estaRegalada(linea())).toBe(false);
     });

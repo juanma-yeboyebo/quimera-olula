@@ -35,7 +35,7 @@ API del backend (`olula_servidor`, extensión `tienda_lista_regalos`). Todas las
 - [CARGANDO] otro error → ERROR (mensaje genérico con «Reintentar»)
 
 <!-- [lista_regalos-web-lista-02] [x] -->
-Cada tarjeta muestra la imagen principal, la descripción, el precio con IVA y «Quedan <pendiente> de <cantidad>», y enlaza a la ficha de la línea. Con pendiente 0 se ve atenuada, con el distintivo «Regalado» y sin botón de añadir.
+Cada tarjeta muestra la imagen principal, la descripción y el precio con IVA, y enlaza a la ficha de la línea. Ya no muestra «Quedan <pendiente> de <cantidad>»: cada línea es una unidad, y el distintivo «Regalado» basta. Con pendiente 0 se ve atenuada, con el distintivo «Regalado» y sin botón de añadir.
 
 <!-- [lista_regalos-web-lista-03] [x] -->
 Las tarjetas con pendiente llevan el botón rápido de carrito, que añade una unidad (`lista_regalos-web-anadir-01`).
@@ -46,7 +46,7 @@ Una tarjeta con pendiente y sin stock (`disponible` falso, `lista-consulta-08`) 
 ### Ficha
 
 <!-- [lista_regalos-web-ficha-01] [x] -->
-`/lista/:token/producto/:idlinea` muestra la galería, la descripción, la descripción corta y la larga, el precio con IVA y «Quedan <pendiente> de <cantidad>», con la miga «<nombre de la lista> › <producto>» que vuelve a la lista. Fija el título y la descripción de la página como la ficha de producto. Mismos estados de carga que la lista; el 404 dice «Este producto no está en la lista».
+`/lista/:token/producto/:idlinea` muestra la galería, la descripción, la descripción corta y la larga, y el precio con IVA (sin «Quedan <pendiente> de <cantidad>»), con la miga «<nombre de la lista> › <producto>» que vuelve a la lista. Fija el título y la descripción de la página como la ficha de producto. Mismos estados de carga que la lista; el 404 dice «Este producto no está en la lista».
 
 <!-- [lista_regalos-web-ficha-02] [x] -->
 El selector de cantidad va de 1 a lo pendiente. «Añadir al carrito» añade esa cantidad (`lista_regalos-web-anadir-01`). Con pendiente 0 no hay selector ni botón, solo el distintivo «Regalado».

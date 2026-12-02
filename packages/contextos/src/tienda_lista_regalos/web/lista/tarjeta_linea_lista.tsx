@@ -8,7 +8,7 @@ import "#/tienda_online/catalogo/maestro/tarjeta_producto.css";
 import { anadirDeLista, anadirEnCarritoNuevo } from "../anadir.ts";
 import { LineaListaRegalos } from "../diseño.ts";
 import { DialogoCarritoOtraLista } from "../dialogo_otra_lista/dialogo_otra_lista.tsx";
-import { estadoLinea, rutaLineaLista, textoDistintivoLinea, textoPendiente } from "../dominio.ts";
+import { estadoLinea, rutaLineaLista, textoDistintivoLinea } from "../dominio.ts";
 import "./tarjeta_linea_lista.css";
 
 const BotonRapidoLista = ({ token, linea }: { token: string; linea: LineaListaRegalos }) => {
@@ -72,7 +72,6 @@ export const TarjetaLineaLista = ({ token, linea }: { token: string; linea: Line
                     )}
                 </div>
                 <h3>{linea.descripcion}</h3>
-                <p className="tarjeta-producto-corta tarjeta-linea-lista-pendiente">{textoPendiente(linea)}</p>
                 <PrecioTienda importe={linea.precio} divisa={linea.divisa} />
             </Link>
             {!noDisponible && <BotonRapidoLista token={token} linea={linea} />}

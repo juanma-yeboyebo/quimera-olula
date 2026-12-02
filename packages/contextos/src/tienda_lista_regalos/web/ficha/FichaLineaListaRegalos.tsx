@@ -12,7 +12,7 @@ import { imagenInicial } from "#/tienda_online/producto/dominio.ts";
 import "#/tienda_online/producto/detalle/FichaProducto.css";
 import { DialogoCarritoOtraLista } from "../dialogo_otra_lista/dialogo_otra_lista.tsx";
 import { FichaLineaLista } from "../diseño.ts";
-import { estadoLinea, metadatosFichaLinea, rutaLista, textoDistintivoLinea, textoPendiente } from "../dominio.ts";
+import { estadoLinea, metadatosFichaLinea, rutaLista, textoDistintivoLinea } from "../dominio.ts";
 import { contextoFichaLineaInicial } from "./ficha.ts";
 import "./FichaLineaListaRegalos.css";
 import { getMaquina } from "./maquina.ts";
@@ -136,7 +136,6 @@ const ContenidoFicha = () => {
                             <small>IVA incluido</small>
                         </div>
                         {ficha.descripcionCorta && <p className="ficha-corta">{ficha.descripcionCorta}</p>}
-                        <p className="ficha-lista-pendiente">{textoPendiente(ficha)}</p>
                         {noDisponible ? (
                             <div>
                                 <DistintivoTienda variante="agotado">{distintivo}</DistintivoTienda>

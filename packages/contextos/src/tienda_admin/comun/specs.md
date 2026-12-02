@@ -13,8 +13,8 @@ Backend: rutas `/tienda_admin/*` de la app `tienda_online` de `olula_servidor`.
 <!-- [tienda_admin-menu-01] [nueva] -->
 `tienda_admin/menu.ts` define el área «Tienda online» con: «Artículos web» (`/tienda_admin/articulo`, regla `tienda_admin.articulo`), «Categorías» (`/tienda_admin/categoria`, regla `tienda_admin.categoria`), «Pedidos» (`/tienda_admin/pedido`) y «Configuración» (`/tienda_admin/configuracion`).
 
-<!-- [tienda_admin-menu-02] [nueva] -->
-`tienda_admin/router_factory.ts` exporta `RouterFactoryTiendaAdmin` con las cuatro rutas. Ninguna app lo incluye por defecto.
+<!-- [tienda_admin-menu-02] [x] -->
+`tienda_admin/router_factory.ts` exporta `RouterFactoryTiendaAdmin` con las seis rutas: artículos, categorías, formas de pago, formas de envío, pedidos y configuración. Ninguna app lo incluye por defecto.
 
 ## Website activo
 

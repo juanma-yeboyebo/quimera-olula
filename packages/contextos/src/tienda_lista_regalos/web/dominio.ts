@@ -9,9 +9,6 @@ export const estadoLinea = (linea: LineaListaRegalos): EstadoLineaLista =>
 export const textoDistintivoLinea = (estado: EstadoLineaLista): string | null =>
     estado === "REGALADA" ? "Regalado" : estado === "SIN_STOCK" ? "Sin stock" : null;
 
-export const textoPendiente = (linea: LineaListaRegalos): string =>
-    `Quedan ${linea.pendiente} de ${linea.cantidad}`;
-
 export const rutaLista = (token: string): string => `/lista/${token}`;
 
 export const rutaLineaLista = (token: string, idLinea: number): string =>

@@ -25,11 +25,13 @@ describe("[tienda_admin-menu-01] El menú define el área Tienda online", () => 
     });
 });
 
-describe("[tienda_admin-menu-02] El router expone las cuatro rutas", () => {
-    test("tienda_admin_menu_02_cuatro_rutas", () => {
+describe("[tienda_admin-menu-02] El router expone las seis rutas", () => {
+    test("tienda_admin_menu_02_seis_rutas", () => {
         expect(Object.keys(RouterFactoryTiendaAdmin.router)).toEqual([
             "tienda_admin/articulo",
             "tienda_admin/categoria",
+            "tienda_admin/forma_pago",
+            "tienda_admin/forma_envio",
             "tienda_admin/pedido",
             "tienda_admin/configuracion",
         ]);
