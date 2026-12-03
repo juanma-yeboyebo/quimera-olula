@@ -29,6 +29,8 @@ export const getMaquina: () => Maquina<EstadoDetalleAlbaran, ContextoDetalleAlba
 
             traza_solicitada: "VIENDO_TRAZA",
 
+            envio_email_solicitado: "ENVIANDO_EMAIL",
+
             albaran_id_cambiado: [cargarContexto],
 
             albaran_guardado: [refrescarAlbaran],
@@ -94,6 +96,10 @@ export const getMaquina: () => Maquina<EstadoDetalleAlbaran, ContextoDetalleAlba
         BORRANDO_LINEA: {
             linea_borrada: [onLineaBorrada, "ABIERTO"],
             borrado_de_linea_cancelado: "ABIERTO",
+        },
+
+        ENVIANDO_EMAIL: {
+            envio_email_cerrado: "ABIERTO",
         },
 
         VIENDO_TRAZA: {
