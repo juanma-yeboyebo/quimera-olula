@@ -197,6 +197,13 @@ const vacio = (valor: string | null): boolean => !valor || valor.trim() === "";
 
 export const aNulo = (valor: string | null): string | null => (vacio(valor) ? null : valor);
 
+const dedicatoriaNormalizada = (valor: string | null | undefined): string | null =>
+    valor?.trim() ? valor.trim() : null;
+
+export const dedicatoriaPendiente = (datos: DatosCheckout, carrito: CarritoTienda | null): boolean =>
+    datos.dedicatoria !== undefined &&
+    dedicatoriaNormalizada(datos.dedicatoria) !== dedicatoriaNormalizada(carrito?.dedicatoria);
+
 const emailValido = (email: string): boolean => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
 const erroresDireccion = (prefijo: string, d: DireccionCheckout): ErroresCheckout => {

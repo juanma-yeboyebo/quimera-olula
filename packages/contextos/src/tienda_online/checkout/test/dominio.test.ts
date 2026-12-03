@@ -9,6 +9,7 @@ import {
     ajustarFormas,
     clavePagoEnCurso,
     datosCheckoutIniciales,
+    dedicatoriaPendiente,
     direccionDesdeCuenta,
     direccionInicialCuenta,
     idDireccionCuentaDe,
@@ -402,5 +403,23 @@ describe("[checkout-datos-10] El formulario empieza con la dedicatoria del carri
 
     test("checkout_datos_10_desactivada_no_tiene_dedicatoria", () => {
         expect(datosCheckoutIniciales({ ...carrito(null), dedicatoria: "Para Lucía" }).dedicatoria).toBeUndefined();
+    });
+});
+
+describe("[checkout-datos-12] Dedicatoria pendiente de guardar", () => {
+    const conDedicatoria = (dedicatoria: string | null) => ({ ...carrito(null), dedicatoria });
+
+    test("checkout_datos_12_distinta_de_la_del_carrito_esta_pendiente", () => {
+        expect(dedicatoriaPendiente({ ...datosValidos, dedicatoria: "Para Lucía" }, conDedicatoria(null))).toBe(true);
+        expect(dedicatoriaPendiente({ ...datosValidos, dedicatoria: "" }, conDedicatoria("Para Lucía"))).toBe(true);
+    });
+
+    test("checkout_datos_12_igual_sin_espacios_y_vacia_igual_a_nulo_no_esta_pendiente", () => {
+        expect(dedicatoriaPendiente({ ...datosValidos, dedicatoria: " Para Lucía " }, conDedicatoria("Para Lucía"))).toBe(false);
+        expect(dedicatoriaPendiente({ ...datosValidos, dedicatoria: "  " }, conDedicatoria(null))).toBe(false);
+    });
+
+    test("checkout_datos_12_sin_dedicatoria_activada_nunca_esta_pendiente", () => {
+        expect(dedicatoriaPendiente(datosValidos, conDedicatoria("Para Lucía"))).toBe(false);
     });
 });

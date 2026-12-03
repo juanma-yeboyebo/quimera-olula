@@ -8,6 +8,7 @@ const postConfirmarPedido = vi.fn();
 const obtenerToken = vi.fn();
 const recargarCarrito = vi.fn();
 const olvidarCarrito = vi.fn();
+const obtenerCarrito = vi.fn();
 const codigoStoreViewActivo = vi.fn();
 const redirigirA = vi.fn();
 const getCuenta = vi.fn();
@@ -24,6 +25,7 @@ vi.mock("#/tienda_online/comun/carrito_store.ts", () => ({
     obtenerToken: () => obtenerToken(),
     recargarCarrito: () => recargarCarrito(),
     olvidarCarrito: () => olvidarCarrito(),
+    obtenerCarrito: () => obtenerCarrito(),
 }));
 
 vi.mock("#/tienda_online/comun/storeview.ts", () => ({
@@ -39,7 +41,7 @@ vi.mock("#/tienda_online/checkout/navegacion.ts", () => ({
     redirigirA: (url: string) => redirigirA(url),
 }));
 
-const { cargarCuenta, confirmarPedido, elegirDireccion, guardarDatos, iniciarPago } = await import(
+const { cambiarDatos, cargarCuenta, confirmarPedido, elegirDireccion, guardarDatos, iniciarPago, volverADatos } = await import(
     "#/tienda_online/checkout/detalle/detalle.ts"
 );
 const { getMaquina } = await import("#/tienda_online/checkout/detalle/maquina.ts");
@@ -96,6 +98,7 @@ beforeEach(() => {
     obtenerToken.mockReset();
     recargarCarrito.mockReset();
     olvidarCarrito.mockReset();
+    obtenerCarrito.mockReset();
     codigoStoreViewActivo.mockReset();
     redirigirA.mockReset();
     sessionStorage.clear();
@@ -425,5 +428,87 @@ describe("[checkout-cuenta-03] Elegir dirección", () => {
         expect(r.idDireccionEnvio).toBe("1");
         expect(r.idDireccionFacturacion).toBe("1");
         expect(r.datos.direccionEnvio.nombreVia).toBe("Calle 1");
+    });
+});
+
+describe("[checkout-datos-12] Al pagar o confirmar se guarda antes la dedicatoria si ha cambiado", () => {
+    const conDedicatoria = { ...datos, dedicatoria: "Para Lucía" };
+
+    test("checkout_datos_12_cambiada_envia_el_patch_antes_del_pago", async () => {
+        obtenerCarrito.mockReturnValue({ dedicatoria: null });
+        patchDatosCheckout.mockResolvedValue(undefined);
+        postIniciarPago.mockResolvedValue("https://pasarela/x");
+
+        await iniciarPago(contexto("PAGANDO", conDedicatoria));
+
+        expect(patchDatosCheckout).toHaveBeenCalledOnce();
+        expect(patchDatosCheckout.mock.calls[0][1].dedicatoria).toBe("Para Lucía");
+        expect(patchDatosCheckout.mock.invocationCallOrder[0])
+            .toBeLessThan(postIniciarPago.mock.invocationCallOrder[0]);
+    });
+
+    test("checkout_datos_12_cambiada_envia_el_patch_antes_de_confirmar", async () => {
+        obtenerCarrito.mockReturnValue({ dedicatoria: null });
+        patchDatosCheckout.mockResolvedValue(undefined);
+        postConfirmarPedido.mockResolvedValue(undefined);
+
+        await confirmarPedido(contexto("CONFIRMANDO", conDedicatoria));
+
+        expect(patchDatosCheckout).toHaveBeenCalledOnce();
+        expect(patchDatosCheckout.mock.invocationCallOrder[0])
+            .toBeLessThan(postConfirmarPedido.mock.invocationCallOrder[0]);
+    });
+
+    test("checkout_datos_12_sin_cambios_no_envia_el_patch", async () => {
+        obtenerCarrito.mockReturnValue({ dedicatoria: "Para Lucía" });
+        postIniciarPago.mockResolvedValue("https://pasarela/x");
+
+        await iniciarPago(contexto("PAGANDO", conDedicatoria));
+
+        expect(patchDatosCheckout).not.toHaveBeenCalled();
+        expect(postIniciarPago).toHaveBeenCalledOnce();
+    });
+
+    test("checkout_datos_12_si_el_patch_falla_con_409_olvida_el_carrito_y_no_paga", async () => {
+        obtenerCarrito.mockReturnValue({ dedicatoria: null });
+        patchDatosCheckout.mockRejectedValue(errorApi(409));
+
+        const r = ctxDe(await iniciarPago(contexto("PAGANDO", conDedicatoria)));
+
+        expect(postIniciarPago).not.toHaveBeenCalled();
+        expect(olvidarCarrito).toHaveBeenCalledOnce();
+        expect(r.estado).toBe("REVISION");
+        expect(r.error).toBe("Este carrito ya no está disponible");
+        expect(r.datos.dedicatoria).toBe("Para Lucía");
+    });
+
+    test("checkout_datos_12_si_el_patch_falla_con_otro_error_muestra_el_texto_y_no_confirma", async () => {
+        obtenerCarrito.mockReturnValue({ dedicatoria: null });
+        patchDatosCheckout.mockRejectedValue(errorApi(400, "dedicatoria demasiado larga"));
+
+        const r = ctxDe(await confirmarPedido(contexto("CONFIRMANDO", conDedicatoria)));
+
+        expect(postConfirmarPedido).not.toHaveBeenCalled();
+        expect(r.estado).toBe("REVISION");
+        expect(r.error).toBe("dedicatoria demasiado larga");
+        expect(r.datos.dedicatoria).toBe("Para Lucía");
+    });
+});
+
+describe("[checkout-maquina-10] En REVISION se puede cambiar la dedicatoria", () => {
+    test("checkout_maquina_10_revision_acepta_datos_cambiados", () => {
+        expect(getMaquina().REVISION.datos_cambiados).toEqual([cambiarDatos]);
+    });
+});
+
+describe("[checkout-datos-13] Modificar datos conserva la dedicatoria escrita en la revisión", () => {
+    test("checkout_datos_13_volver_y_continuar_guarda_la_dedicatoria", async () => {
+        patchDatosCheckout.mockResolvedValue(undefined);
+
+        const enDatos = ctxDe(await volverADatos(contexto("REVISION", { ...datos, dedicatoria: "Para Lucía" })));
+        await guardarDatos({ ...enDatos, estado: "GUARDANDO" });
+
+        expect(enDatos.datos.dedicatoria).toBe("Para Lucía");
+        expect(patchDatosCheckout.mock.calls[0][1].dedicatoria).toBe("Para Lucía");
     });
 });

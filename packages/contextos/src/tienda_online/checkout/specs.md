@@ -52,10 +52,18 @@ Un `fieldset` «Pago» lista las formas de pago disponibles del carrito (`formas
 Si el carrito solo tiene disponible una forma de envío o una de pago, su `fieldset` muestra esa forma como texto, sin radio.
 
 <!-- [checkout-datos-10] [x] -->
-Con `FactoryTiendaOnline.checkout_dedicatoria` a `true` (en la base es `false`; Dulce Bebé lo activa), el formulario muestra un `fieldset` «Dedicatoria» con un área de texto opcional, que empieza con la `dedicatoria` del carrito. `PATCH …/checkout` la envía como `dedicatoria` (vacía, `null`). Con el ajuste a `false` no se muestra ni se envía.
+Con `FactoryTiendaOnline.checkout_dedicatoria` a `true` (en la base es `false`; Dulce Bebé lo activa), la revisión muestra, bajo el resumen de datos y antes del bloque «Pago», un `fieldset` «Dedicatoria» con un área de texto opcional, que empieza con la `dedicatoria` del carrito. El formulario de `DATOS` ya no la muestra. `PATCH …/checkout` sigue enviando la dedicatoria que haya en los datos (vacía, `null`), así que «Revisar pedido» no borra la que ya tuviera el carrito. Con el ajuste a `false` no se muestra ni se envía.
+<!-- antes: el fieldset «Dedicatoria» estaba en el formulario de DATOS -->
 
-<!-- [checkout-datos-11] [nueva] -->
-En la revisión, si hay dedicatoria, el resumen de datos la muestra bajo «Dedicatoria».
+<!-- [checkout-datos-11] [x] -->
+En la revisión, el resumen de datos ya no muestra la dedicatoria, porque se edita en su propio bloque.
+<!-- antes: el resumen la mostraba bajo «Dedicatoria» -->
+
+<!-- [checkout-datos-12] [x] -->
+Al pulsar «Pagar X» o «Confirmar pedido», si la dedicatoria escrita no coincide con la del carrito (comparadas sin espacios a los lados y con vacía igual a `null`; función pura en `checkout/dominio.ts`), antes de `POST …/pago` o `POST …/confirmar` se envía `PATCH …/checkout` con todos los datos. Si coincide, no se envía. Si el `PATCH` falla, no se paga ni se confirma: con 404 o 409 llama a `olvidarCarrito()` y muestra «Este carrito ya no está disponible»; con otro error muestra el texto del backend. En los dos casos vuelve a `REVISION` con la dedicatoria escrita.
+
+<!-- [checkout-datos-13] [x] -->
+«Modificar datos» conserva la dedicatoria escrita en la revisión, y la siguiente «Revisar pedido» la guarda con el resto.
 
 ### Comprador con cuenta
 
@@ -117,6 +125,9 @@ En `REVISION` se muestran los datos introducidos, la forma de envío, un bloque 
 
 <!-- [checkout-maquina-09] [nueva] -->
 [CONFIRMANDO] error 400 → DATOS y otro error → REVISION, con los mismos textos y el mismo tratamiento de 404 y 409 que `PAGANDO`; el texto genérico es «No se ha podido confirmar el pedido. Inténtalo de nuevo.»
+
+<!-- [checkout-maquina-10] [x] -->
+En `REVISION` se acepta `datos_cambiados`, solo para la dedicatoria.
 
 <!-- [checkout-maquina-07] [cambiada] -->
 En `GUARDANDO`, `PAGANDO`, `REDIRIGIENDO`, `CONFIRMANDO` y `CONFIRMADO_OK` los botones están deshabilitados, para no iniciar dos pagos.

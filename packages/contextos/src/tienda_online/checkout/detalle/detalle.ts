@@ -1,5 +1,5 @@
 import { ProcesarContexto } from "@olula/lib/diseño.ts";
-import { obtenerToken, olvidarCarrito, recargarCarrito } from "../../comun/carrito_store.ts";
+import { obtenerCarrito, obtenerToken, olvidarCarrito, recargarCarrito } from "../../comun/carrito_store.ts";
 import { codigoStoreViewActivo } from "../../comun/storeview.ts";
 import { getCuenta, getPaises } from "../../cuenta/infraestructura.ts";
 import { DatosCheckout } from "../diseño.ts";
@@ -7,6 +7,7 @@ import {
     aplicarDireccionCuenta,
     clavePagoEnCurso,
     datosConCuenta,
+    dedicatoriaPendiente,
     erroresCheckout,
     idDireccionCuentaDe,
     TipoDireccionCheckout,
@@ -111,9 +112,29 @@ export const guardarDatos: ProcesarCheckout = async (contexto) => {
     return { ...contexto, estado: "REVISION", errores: {}, error: null };
 };
 
+const guardarDedicatoria = async (
+    contexto: ContextoCheckout,
+    token: string,
+): Promise<ContextoCheckout | null> => {
+    if (!dedicatoriaPendiente(contexto.datos, obtenerCarrito())) return null;
+    try {
+        await patchDatosCheckout(token, datosCheckoutAApi(contexto.datos));
+    } catch (e) {
+        if (carritoPerdido(e)) {
+            olvidarCarrito();
+            return { ...contexto, estado: "REVISION", error: NO_DISPONIBLE };
+        }
+        return { ...contexto, estado: "REVISION", error: textoDe(e) };
+    }
+    return null;
+};
+
 export const iniciarPago: ProcesarCheckout = async (contexto) => {
     const token = obtenerToken();
     if (!token) return { ...contexto, estado: "REVISION", error: PAGO_FALLIDO };
+
+    const fallo = await guardarDedicatoria(contexto, token);
+    if (fallo) return fallo;
 
     let url: string;
     try {
@@ -135,6 +156,9 @@ export const iniciarPago: ProcesarCheckout = async (contexto) => {
 export const confirmarPedido: ProcesarCheckout = async (contexto) => {
     const token = obtenerToken();
     if (!token) return { ...contexto, estado: "REVISION", error: CONFIRMACION_FALLIDA };
+
+    const fallo = await guardarDedicatoria(contexto, token);
+    if (fallo) return fallo;
 
     try {
         await postConfirmarPedido(token);

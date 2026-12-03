@@ -19,6 +19,7 @@ export const getMaquina: () => Maquina<EstadoCheckout, ContextoCheckout> = () =>
     },
     GUARDANDO: {},
     REVISION: {
+        datos_cambiados: [cambiarDatos],
         volver: [volverADatos],
         pagar: ["PAGANDO", iniciarPago],
         confirmar: ["CONFIRMANDO", confirmarPedido],

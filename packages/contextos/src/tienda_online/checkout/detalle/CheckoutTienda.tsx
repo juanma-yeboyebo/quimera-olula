@@ -285,12 +285,6 @@ const ResumenDatos = ({
                     <dd>{formaEnvio.nombre}</dd>
                 </>
             )}
-            {datos.dedicatoria && (
-                <>
-                    <dt>Dedicatoria</dt>
-                    <dd>{datos.dedicatoria}</dd>
-                </>
-            )}
             {formaEnvio?.tipo !== "RECOGIDA" && (
                 <>
                     <dt>Dirección de envío</dt>
@@ -626,13 +620,6 @@ const FormularioCheckout = ({ storeView }: { storeView: StoreView }) => {
                                 deshabilitado={ocupado}
                                 onElegir={(forma) => cambiar({ idFormaPago: forma.id })}
                             />
-                            {conDedicatoria && (
-                                <CampoDedicatoria
-                                    valor={datos.dedicatoria ?? ""}
-                                    deshabilitado={ocupado}
-                                    onCambiar={(dedicatoria) => cambiar({ dedicatoria })}
-                                />
-                            )}
                             <div className="checkout-acciones checkout-acciones-movil">{botonContinuar}</div>
                         </form>
                         {resumen(botonContinuar, estado === "DATOS")}
@@ -651,6 +638,13 @@ const FormularioCheckout = ({ storeView }: { storeView: StoreView }) => {
                         {mensajeError}
                         {sinCarrito}
                         <ResumenDatos ctx={ctx} formaEnvio={formaEnvio} />
+                        {conDedicatoria && (
+                            <CampoDedicatoria
+                                valor={datos.dedicatoria ?? ""}
+                                deshabilitado={ocupado}
+                                onCambiar={(dedicatoria) => cambiar({ dedicatoria })}
+                            />
+                        )}
                         <section className="checkout-pago">
                             <h2>Pago</h2>
                             {formaPago && sinPasarela ? (
