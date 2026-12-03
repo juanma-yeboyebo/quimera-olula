@@ -14,6 +14,7 @@ import {
     PatchTareaComponente,
     PostComponente,
 } from "./diseño.ts";
+import { tProduccion } from "../i18n/index.ts";
 
 /**
  * Fabricación de los artículos: lee las columnas de produccion3 directamente (no depende de que
@@ -83,7 +84,7 @@ export const getFabricacionArticulos: GetFabricacionArticulos = async (criteria:
     RestAPI.getQuery<FabricacionArticulo, FabricacionArticuloApi>(baseUrl, criteria, fabricacionDesdeApi);
 
 export const patchFabricacionArticulo: PatchFabricacionArticulo = async (id, cambios) => {
-    await RestAPI.patch(url(id), cambiosFabricacionAApi(cambios), "Error al guardar la fabricación del artículo");
+    await RestAPI.patch(url(id), cambiosFabricacionAApi(cambios), tProduccion("articulo.errGuardar"));
 };
 
 /** `null` quita la tarea de consumo del componente. */
@@ -91,7 +92,7 @@ export const patchTareaComponente: PatchTareaComponente = async (id, componenteI
     await RestAPI.patch(
         `${url(id)}/componente/${encodeURIComponent(componenteId)}`,
         { tarea_proceso_id: tareaProcesoId || null },
-        "Error al asignar la tarea al componente");
+        tProduccion("articulo.errAsignarTarea"));
 };
 
 export const componenteAApi = (c: ModeloComponente): { componente_articulo_id: string; cantidad: number } => ({
