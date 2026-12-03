@@ -11,6 +11,7 @@ export const contactoVacio: Contacto = {
     email: '',
     nif: '',
     telefono1: '',
+    activo: true,
 };
 
 export const metaContacto: MetaModelo<Contacto> = {
@@ -20,6 +21,7 @@ export const metaContacto: MetaModelo<Contacto> = {
         email: { requerido: true, tipo: "email" },
         nif: { requerido: false },
         telefono1: { requerido: false },
+        activo: { tipo: "checkbox" },
     }
 };
 

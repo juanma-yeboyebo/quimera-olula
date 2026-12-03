@@ -129,6 +129,7 @@ export const en: Traduccion<typeof es> = {
     contacto: {
         borrarContacto: "Delete contact",
         estaSeguroDeQueDeseaBorrar: "Are you sure you want to delete this contact?",
+        activo: "Active",
         nuevoContacto: "New contact",
         nombre: "Name",
         email: "Email",

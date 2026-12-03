@@ -131,6 +131,7 @@ export const es = {
         borrarContacto: "Borrar contacto",
         estaSeguroDeQueDeseaBorrar: "¿Está seguro de que desea borrar este contacto?",
         nuevoContacto: "Nuevo Contacto",
+        activo: "Activo",
         nombre: "Nombre",
         email: "Email",
         telefono: "Teléfono",
