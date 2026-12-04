@@ -201,3 +201,18 @@ export const etiquetasDireccion = (d: DireccionCuenta): string[] => [
     ...(d.facturacion ? ["Facturación"] : []),
     ...(d.envio ? ["Envío"] : []),
 ];
+
+const RUTAS_DE_CUENTA = ["/login", "/registro", "/logout"];
+
+const esRutaDeVuelta = (ruta: string): boolean =>
+    ruta.startsWith("/") &&
+    !ruta.startsWith("//") &&
+    !RUTAS_DE_CUENTA.some((r) => ruta === r || ruta.startsWith(`${r}?`) || ruta.startsWith(`${r}/`));
+
+export const conVuelta = (destino: "/login" | "/registro", volver: string | null): string =>
+    volver && esRutaDeVuelta(volver) ? `${destino}?volver=${encodeURIComponent(volver)}` : destino;
+
+export const volverDesde = (busqueda: string): string | null => {
+    const volver = new URLSearchParams(busqueda).get("volver");
+    return volver && esRutaDeVuelta(volver) ? volver : null;
+};

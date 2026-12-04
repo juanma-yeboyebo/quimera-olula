@@ -6,6 +6,7 @@ import { Link, NavLink, useLocation } from "react-router";
 import { CategoriaTienda } from "../../catalogo/diseño.ts";
 import { abrirCajonCarrito } from "../cajon_carrito_store.ts";
 import { useCategoriasTienda } from "../categorias_store.ts";
+import { conVuelta } from "../../cuenta/dominio.ts";
 import { categoriasEnMenu, contenidoMega, nodoDeRuta, repartirMenu } from "../dominio.ts";
 import { ContextoMenuMovil } from "./contexto_menu_movil.ts";
 import "./menu_categorias_tienda.css";
@@ -208,7 +209,7 @@ const BarraMenu = ({ categorias }: { categorias: CategoriaTienda[] }) => {
 
 const CajonMenu = ({ categorias }: { categorias: CategoriaTienda[] }) => {
     const { abierto, cerrar } = useContext(ContextoMenuMovil);
-    const { pathname } = useLocation();
+    const { pathname, search } = useLocation();
     const [ruta, setRuta] = useState<string[]>([]);
     const cajon = useRef<HTMLElement>(null);
     const nodo = nodoDeRuta(categorias, ruta);
@@ -297,7 +298,7 @@ const CajonMenu = ({ categorias }: { categorias: CategoriaTienda[] }) => {
                                     Mi cuenta
                                 </Link>
                             ) : (
-                                <Link className="menu-cajon-fila menu-cajon-secundaria" to="/login">
+                                <Link className="menu-cajon-fila menu-cajon-secundaria" to={conVuelta("/login", pathname + search)}>
                                     Entrar
                                 </Link>
                             )}

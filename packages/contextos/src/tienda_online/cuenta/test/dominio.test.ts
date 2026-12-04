@@ -1,6 +1,8 @@
 import { describe, expect, test } from "vitest";
 import { DatosRegistro } from "#/tienda_online/cuenta/diseño.ts";
 import {
+    conVuelta,
+    volverDesde,
     campoRegistroValido,
     añadirPedidos,
     criteriaPedidos,
@@ -251,5 +253,30 @@ describe("[cuenta-registro-01] Opciones del selector de país", () => {
 
     test("cuenta_registro_01_conserva_un_pais_actual_que_no_esta_en_la_lista", () => {
         expect(opcionesPais(paises, "PT")).toEqual([...paises, { id: "PT", nombre: "PT" }]);
+    });
+});
+
+describe("[cuenta-login-08] Volver a la página de origen tras el login", () => {
+    test("cuenta_login_08_el_enlace_lleva_la_pagina_de_origen", () => {
+        expect(conVuelta("/login", "/lista/boda-ana-7k3f9q")).toBe("/login?volver=%2Flista%2Fboda-ana-7k3f9q");
+        expect(conVuelta("/registro", "/catalogo?q=cuna")).toBe("/registro?volver=%2Fcatalogo%3Fq%3Dcuna");
+    });
+
+    test("cuenta_login_08_sin_origen_o_desde_paginas_de_cuenta_no_se_anade", () => {
+        expect(conVuelta("/login", null)).toBe("/login");
+        expect(conVuelta("/login", "/login")).toBe("/login");
+        expect(conVuelta("/login", "/registro?volver=%2F")).toBe("/login");
+        expect(conVuelta("/login", "/logout")).toBe("/login");
+    });
+
+    test("cuenta_login_08_lee_la_pagina_de_vuelta", () => {
+        expect(volverDesde("?volver=%2Flista%2Fboda-ana-7k3f9q")).toBe("/lista/boda-ana-7k3f9q");
+        expect(volverDesde("")).toBeNull();
+    });
+
+    test("cuenta_login_08_solo_rutas_internas", () => {
+        expect(volverDesde("?volver=https%3A%2F%2Fmalo.com")).toBeNull();
+        expect(volverDesde("?volver=%2F%2Fmalo.com")).toBeNull();
+        expect(volverDesde("?volver=%2Flogin")).toBeNull();
     });
 });

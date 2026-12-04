@@ -227,22 +227,25 @@ const CampoDedicatoria = ({
     onCambiar: (valor: string) => void;
 }) => {
     const id = useId();
+    const idAyuda = useId();
     return (
-        <fieldset>
-            <Leyenda icono="editar" texto="Dedicatoria" />
+        <section className="checkout-dedicatoria">
+            <h2>
+                <label htmlFor={id}>Dedicatoria</label>
+            </h2>
+            <p id={idAyuda}>Opcional. Escribe unas palabras para acompañar tu regalo.</p>
             <div className="campo-formulario">
-                <label htmlFor={id}>Dedicatoria (opcional)</label>
-                <span className="campo-formulario-control">
-                    <textarea
-                        id={id}
-                        rows={3}
-                        value={valor}
-                        disabled={deshabilitado}
-                        onChange={(e) => onCambiar(e.target.value)}
-                    />
-                </span>
+                <textarea
+                    id={id}
+                    rows={4}
+                    value={valor}
+                    disabled={deshabilitado}
+                    aria-describedby={idAyuda}
+                    placeholder="¡Felicidades! Con todo nuestro cariño…"
+                    onChange={(e) => onCambiar(e.target.value)}
+                />
             </div>
-        </fieldset>
+        </section>
     );
 };
 

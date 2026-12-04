@@ -1,13 +1,15 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { BotonTienda } from "../../comun/componentes/boton_tienda.tsx";
 import { CampoFormulario } from "../../comun/componentes/campo_formulario.tsx";
 import { ConStoreView } from "../../comun/componentes/con_storeview.tsx";
 import "../CuentaTienda.css";
+import { conVuelta, volverDesde } from "../dominio.ts";
 import { iniciarSesion } from "../sesion.ts";
 
 const FormularioLogin = () => {
     const navigate = useNavigate();
+    const volver = volverDesde(useLocation().search);
     const [email, setEmail] = useState("");
     const [contraseña, setContraseña] = useState("");
     const [error, setError] = useState(false);
@@ -18,7 +20,7 @@ const FormularioLogin = () => {
         setError(false);
         const correcto = await iniciarSesion(email, contraseña);
         if (correcto) {
-            navigate("/");
+            navigate(volver ?? "/", { replace: true });
             return;
         }
         setError(true);
@@ -62,7 +64,7 @@ const FormularioLogin = () => {
                         Entrar
                     </BotonTienda>
                     <p className="cuenta-alterna">
-                        ¿No tienes cuenta? <Link to="/registro">Crear cuenta</Link>
+                        ¿No tienes cuenta? <Link to={conVuelta("/registro", volver)}>Crear cuenta</Link>
                     </p>
                 </form>
             </div>

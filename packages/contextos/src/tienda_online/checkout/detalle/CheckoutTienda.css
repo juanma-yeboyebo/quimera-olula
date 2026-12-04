@@ -368,6 +368,7 @@
             }
         }
 
+        .checkout-dedicatoria,
         .checkout-pago {
             display: flex;
             flex-direction: column;
@@ -381,6 +382,22 @@
                 margin: 0;
                 color: var(--tienda-color-texto-suave);
                 font-size: var(--tienda-texto-sm);
+            }
+        }
+
+        .checkout-dedicatoria {
+            border-color: var(--tienda-color-borde-fuerte);
+
+            label {
+                font: inherit;
+                color: inherit;
+            }
+
+            textarea {
+                width: 100%;
+                min-height: 6.5em;
+                box-sizing: border-box;
+                line-height: 1.5;
             }
         }
 

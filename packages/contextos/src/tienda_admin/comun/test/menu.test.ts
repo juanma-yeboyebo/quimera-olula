@@ -15,8 +15,14 @@ describe("[tienda_admin-menu-01] El menú define el área Tienda online", () => 
         });
     });
 
-    test("tienda_admin_menu_01_pedidos_y_configuracion_no_llevan_regla", () => {
-        expect(menuTiendaAdmin["Tienda online/Pedidos"]).toEqual({ url: "/tienda_admin/pedido" });
+    test("tienda_admin_menu_01_pedidos_lleva_su_regla", () => {
+        expect(menuTiendaAdmin["Tienda online/Pedidos"]).toEqual({
+            url: "/tienda_admin/pedido",
+            regla: "tienda_admin.pedido",
+        });
+    });
+
+    test("tienda_admin_menu_01_configuracion_no_lleva_regla", () => {
         expect(menuTiendaAdmin["Tienda online/Configuración"]).toEqual({ url: "/tienda_admin/configuracion" });
     });
 

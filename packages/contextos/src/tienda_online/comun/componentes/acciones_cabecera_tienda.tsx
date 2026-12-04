@@ -1,5 +1,6 @@
 import { estaAutentificado } from "@olula/componentes/plantilla/autenticacion.ts";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
+import { conVuelta } from "../../cuenta/dominio.ts";
 import { abrirCajonCarrito } from "../cajon_carrito_store.ts";
 import { useCarritoTienda } from "../carrito_store.ts";
 import { textoAriaCarrito } from "../dominio.ts";
@@ -10,13 +11,14 @@ export const AccionesCabeceraTienda = () => {
     const carrito = useCarritoTienda();
     const unidades = carrito?.unidades ?? 0;
     const autentificado = estaAutentificado();
+    const { pathname, search } = useLocation();
 
     return (
         <div className="acciones-cabecera-tienda">
             {autentificado ? (
                 <Link to="/mi-cuenta">Mi cuenta</Link>
             ) : (
-                <Link to="/login">Entrar</Link>
+                <Link to={conVuelta("/login", pathname + search)}>Entrar</Link>
             )}
             <BotonIcono
                 icono="carrito"

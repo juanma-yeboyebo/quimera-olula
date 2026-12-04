@@ -115,6 +115,9 @@ Pestaña «Regalos», entre «Productos» y «Compartir»: un bloque por cada pe
 
 Sin regalos, un `QAviso` `info` «Todavía nadie ha comprado productos de esta lista.». Es de solo lectura.
 
+<!-- [lista_regalos-regalos-02] [nueva] -->
+Cada bloque de «Regalos» tiene en la cabecera un enlace «Ver pedido» a `/tienda_admin/pedido?id=<carritoId>` (`tienda_admin-pedido-04`), que abre ese pedido en la pantalla de pedidos de la tienda.
+
 <!-- [lista_regalos-compartir-01] [x] -->
 Pestaña «Compartir» de una lista publicada: el enlace público de la lista (`url` del detalle) en un campo de solo lectura, con «Copiar enlace» (portapapeles y aviso «Enlace copiado») y «Abrir» en una pestaña nueva.
 

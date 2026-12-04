@@ -52,8 +52,12 @@ Tras el login, si no hay token de carrito, se lee `GET /tienda_online/carrito`; 
 <!-- [cuenta-login-06] [x] -->
 Un fallo en la asociación o en la lectura del carrito del usuario no impide el login: se navega igualmente.
 
-<!-- [cuenta-login-07] [x] -->
-Tras el login (y la asociación) se navega a `/`. Mientras se procesa, el botón está deshabilitado.
+<!-- [cuenta-login-07] [cambiada] -->
+<!-- antes: tras el login se navegaba siempre a `/`. -->
+Tras el login (y la asociación) se navega a la página de origen (`cuenta-login-08`) o, si no la hay, a `/`, sustituyendo `/login` en el historial. Mientras se procesa, el botón está deshabilitado.
+
+<!-- [cuenta-login-08] [nueva] -->
+Los enlaces «Entrar» de la cabecera y del cajón del menú móvil llevan la página actual en `?volver=` (`/login?volver=%2Flista%2F...`), para que quien llega desde una lista de regalo, un producto o el catálogo vuelva a ella. `/login` y `/registro` pasan el `volver` entre sí en sus enlaces. Solo se acepta una ruta interna (empieza por `/`, no por `//`) que no sea `/login`, `/registro` ni `/logout`; si no, se ignora. Lo deciden dos funciones puras de `dominio.ts`: `conVuelta(destino, volver)` y `volverDesde(busqueda)`.
 
 ### Cerrar sesión
 
@@ -74,7 +78,7 @@ Validación en el cliente con una función pura `erroresRegistro(datos)`: email 
 Una función pura `registroAApi(datos)` construye el body en snake_case, sin la repetición de la contraseña y con los opcionales vacíos como `null`.
 
 <!-- [cuenta-registro-04] [x] -->
-[EDITANDO] crear → REGISTRANDO → (envía `POST …/cuenta/registro`; con éxito hace el mismo login que `/login`, con su asociación de carrito, y navega a `/mi-cuenta`)
+[EDITANDO] crear → REGISTRANDO → (envía `POST …/cuenta/registro`; con éxito hace el mismo login que `/login`, con su asociación de carrito, y navega a la página de origen de `cuenta-login-08` o, si no la hay, a `/mi-cuenta`)
 
 <!-- [cuenta-registro-05] [x] -->
 [REGISTRANDO] error 409 → EDITANDO (muestra «Ya existe una cuenta con ese email» con enlace a `/login`)

@@ -55,6 +55,9 @@ Si el carrito solo tiene disponible una forma de envío o una de pago, su `field
 Con `FactoryTiendaOnline.checkout_dedicatoria` a `true` (en la base es `false`; Dulce Bebé lo activa), la revisión muestra, bajo el resumen de datos y antes del bloque «Pago», un `fieldset` «Dedicatoria» con un área de texto opcional, que empieza con la `dedicatoria` del carrito. El formulario de `DATOS` ya no la muestra. `PATCH …/checkout` sigue enviando la dedicatoria que haya en los datos (vacía, `null`), así que «Revisar pedido» no borra la que ya tuviera el carrito. Con el ajuste a `false` no se muestra ni se envía.
 <!-- antes: el fieldset «Dedicatoria» estaba en el formulario de DATOS -->
 
+<!-- [checkout-datos-11] [nueva] -->
+El bloque «Dedicatoria» de la revisión tiene el mismo formato que el bloque «Pago» de debajo (recuadro, título y texto de ayuda en gris), con el borde suave porque no es una elección hecha: título «Dedicatoria», que es la etiqueta del área de texto, la ayuda «Opcional. Escribe unas palabras para acompañar tu regalo.» y el área de texto a todo el ancho, de cuatro líneas, con un texto de ejemplo. No lleva número de paso ni icono, que son de los bloques del formulario de `DATOS`.
+
 <!-- [checkout-datos-11] [x] -->
 En la revisión, el resumen de datos ya no muestra la dedicatoria, porque se edita en su propio bloque.
 <!-- antes: el resumen la mostraba bajo «Dedicatoria» -->

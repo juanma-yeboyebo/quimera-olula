@@ -36,6 +36,10 @@
         gap: var(--espaciado-s);
     }
 
+    .TabRegalos-ver-pedido {
+        margin-left: auto;
+    }
+
     .TabRegalos-contacto,
     .TabRegalos-referencia,
     .TabRegalos-sin-dedicatoria {

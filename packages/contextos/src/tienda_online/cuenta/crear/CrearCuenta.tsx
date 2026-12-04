@@ -1,18 +1,19 @@
 import { useMaquina } from "@olula/componentes/hook/useMaquina.ts";
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { AutocompletarTienda } from "../../comun/componentes/autocompletar_tienda.tsx";
 import { BotonTienda } from "../../comun/componentes/boton_tienda.tsx";
 import { CampoFormulario } from "../../comun/componentes/campo_formulario.tsx";
 import { ConStoreView } from "../../comun/componentes/con_storeview.tsx";
 import "../CuentaTienda.css";
 import { DatosRegistro, DireccionRegistro } from "../diseño.ts";
-import { campoRegistroValido, datosRegistroIniciales, opcionesPais } from "../dominio.ts";
+import { campoRegistroValido, conVuelta, datosRegistroIniciales, opcionesPais, volverDesde } from "../dominio.ts";
 import { contextoRegistroInicial } from "./crear.ts";
 import { getMaquina } from "./maquina.ts";
 
 const FormularioRegistro = () => {
     const navigate = useNavigate();
+    const volver = volverDesde(useLocation().search);
     const { ctx, emitir } = useMaquina(
         getMaquina,
         contextoRegistroInicial(datosRegistroIniciales()),
@@ -40,9 +41,9 @@ const FormularioRegistro = () => {
     }, []);
 
     useEffect(() => {
-        if (estado === "REGISTRADO") navigate("/mi-cuenta", { replace: true });
-        if (estado === "REGISTRADO_SIN_SESION") navigate("/login", { replace: true });
-    }, [estado, navigate]);
+        if (estado === "REGISTRADO") navigate(volver ?? "/mi-cuenta", { replace: true });
+        if (estado === "REGISTRADO_SIN_SESION") navigate(conVuelta("/login", volver), { replace: true });
+    }, [estado, navigate, volver]);
 
     const cambiar = (cambio: Partial<DatosRegistro>) =>
         emitir("datos_cambiados", { ...datos, ...cambio });
@@ -72,7 +73,7 @@ const FormularioRegistro = () => {
                     <p className="cuenta-nota">Los campos con * son obligatorios</p>
                     {emailRepetido && (
                         <p role="alert" className="cuenta-error">
-                            Ya existe una cuenta con ese email. <Link to="/login">Iniciar sesión</Link>
+                            Ya existe una cuenta con ese email. <Link to={conVuelta("/login", volver)}>Iniciar sesión</Link>
                         </p>
                     )}
                     {error && (
@@ -196,7 +197,7 @@ const FormularioRegistro = () => {
                         Crear cuenta
                     </BotonTienda>
                     <p className="cuenta-alterna">
-                        ¿Ya tienes cuenta? <Link to="/login">Entrar</Link>
+                        ¿Ya tienes cuenta? <Link to={conVuelta("/login", volver)}>Entrar</Link>
                     </p>
                 </form>
             </div>

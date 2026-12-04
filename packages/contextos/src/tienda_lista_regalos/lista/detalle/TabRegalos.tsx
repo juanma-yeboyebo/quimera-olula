@@ -1,6 +1,8 @@
 import { QAviso } from "@olula/componentes/atomos/qaviso.tsx";
 import { QEtiqueta } from "@olula/componentes/atomos/qetiqueta.tsx";
 import { formatearFechaHoraString, formatearFechaString, formatearMoneda, formatearNumero } from "@olula/lib/dominio.ts";
+import { Link } from "react-router";
+import { urlPedidoTienda } from "#/tienda_admin/pedido/dominio.ts";
 import { RegaloListaRegalos } from "../diseño.ts";
 
 export const TabRegalos = ({ regalos }: { regalos: RegaloListaRegalos[] }) => (
@@ -25,6 +27,9 @@ const Regalo = ({ regalo }: { regalo: RegaloListaRegalos }) => (
             {regalo.formaEnvio && (
                 <QEtiqueta variante={regalo.entregaPadres ? "primario" : "gris"}>{regalo.formaEnvio}</QEtiqueta>
             )}
+            <Link className="TabRegalos-ver-pedido" to={urlPedidoTienda(regalo.carritoId)}>
+                Ver pedido
+            </Link>
         </header>
         {(regalo.email || regalo.telefono) && (
             <p className="TabRegalos-contacto">
