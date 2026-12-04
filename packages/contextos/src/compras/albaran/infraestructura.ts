@@ -21,6 +21,7 @@ import {
     GetLineaAlbaran,
     GetLineasAlbaran,
     LineaAlbaran,
+    MovimientoLote,
     NuevaLineaAlbaran,
     NuevoAlbaran,
     NuevoAlbaranProveedorNoRegistrado,
@@ -86,6 +87,15 @@ export interface LineaAlbaranApi {
     tipo_iva: number;
     tipo_recargo: number;
     tipo_irpf: number;
+    por_lotes?: boolean;
+    movimientos?: MovimientoLoteApi[];
+}
+
+interface MovimientoLoteApi {
+    id: string;
+    cantidad: number;
+    fecha: string;
+    lote_id: string | null;
 }
 
 interface NuevaLineaAlbaranApi {
@@ -205,6 +215,15 @@ export const lineaAlbaranDesdeApi = (api: LineaAlbaranApi): LineaAlbaran => ({
     tipoIva: api.tipo_iva,
     tipoRecargo: api.tipo_recargo,
     tipoIrpf: api.tipo_irpf,
+    porLotes: api.por_lotes ?? false,
+    movimientos: (api.movimientos ?? []).map(movimientoLoteDesdeApi),
+});
+
+const movimientoLoteDesdeApi = (m: MovimientoLoteApi): MovimientoLote => ({
+    id: m.id,
+    cantidad: m.cantidad,
+    fecha: m.fecha,
+    loteId: m.lote_id,
 });
 
 const esProveedorNoRegistrado = (
