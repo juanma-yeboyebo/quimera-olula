@@ -1,3 +1,5 @@
+import { OpcionesEtiquetaLote } from "#/almacen/lote/diseño.ts";
+import { queryEtiquetaLote } from "#/almacen/lote/dominio.ts";
 import { RestAPI } from "@olula/lib/api/rest_api.ts";
 import { Criteria } from "@olula/lib/diseño.ts";
 import { criteriaDefecto } from "@olula/lib/dominio.ts";
@@ -15,6 +17,7 @@ import {
     TrabajadorLeido,
 } from "./diseño.ts";
 import { filtroListaTerminal } from "./dominio.ts";
+import { tProduccion } from "#/produccion/i18n/index.ts";
 
 const texto = (v: string | number | null | undefined): string => (v === null || v === undefined ? "" : String(v));
 const numero = (v: number | string | null | undefined): number => {
@@ -216,21 +219,31 @@ export const getLoteTerminal = async (codigo: string, tareaId: string): Promise<
     RestAPI.getItem<LoteLeido, LoteLeidoApi>(`${urlTerminal}/lote/${enc(codigo)}?tarea=${enc(tareaId)}`, loteLeidoDesdeApi);
 
 export const postIniciarTarea = async (id: string, trabajadorId: string): Promise<void> => {
-    await RestAPI.post(`${urlTarea(id)}/iniciar`, { trabajador_id: trabajadorId }, "Error al iniciar la tarea");
+    await RestAPI.post(`${urlTarea(id)}/iniciar`, { trabajador_id: trabajadorId }, tProduccion("tarea.errIniciar"));
 };
 
 export const postDeshacerTarea = async (id: string): Promise<void> => {
-    await RestAPI.post(`${urlTarea(id)}/deshacer`, {}, "Error al deshacer la tarea");
+    await RestAPI.post(`${urlTarea(id)}/deshacer`, {}, tProduccion("tarea.errDeshacer"));
 };
 
 export const postDeclarar = async (id: string, cuerpo: CuerpoDeclarar): Promise<void> => {
-    await RestAPI.post(`${urlTarea(id)}/declarar`, cuerpo, "Error al declarar la producción");
+    await RestAPI.post(`${urlTarea(id)}/declarar`, cuerpo, tProduccion("terminal.errDeclarar"));
 };
 
 export const patchTramo = async (id: string, tramoId: string, cuerpo: CuerpoEditarTramo): Promise<void> => {
-    await RestAPI.patch(`${urlTarea(id)}/tramo/${enc(tramoId)}`, cuerpo, "Error al cambiar el tramo");
+    await RestAPI.patch(`${urlTarea(id)}/tramo/${enc(tramoId)}`, cuerpo, tProduccion("terminal.errCambiarTramo"));
 };
 
 export const deleteTramo = async (id: string, tramoId: string): Promise<void> => {
-    await RestAPI.delete(`${urlTarea(id)}/tramo/${enc(tramoId)}`, "Error al borrar el tramo");
+    await RestAPI.delete(`${urlTarea(id)}/tramo/${enc(tramoId)}`, tProduccion("terminal.errBorrarTramo"));
 };
+
+/**
+ * Etiqueta del lote de la orden de una tarea (PDF; regla `produccion.terminal`). Sin cantidad,
+ * la del servidor (regla `cantidad_etiqueta`: lo acumulado en la tarea o, sin nada, la del lote).
+ */
+export const urlEtiquetaTarea = (id: string, opciones: OpcionesEtiquetaLote): string =>
+    `${urlTerminal}/tarea/${enc(id)}/etiqueta?${queryEtiquetaLote(opciones)}`;
+
+export const getEtiquetaTarea = async (id: string, opciones: OpcionesEtiquetaLote): Promise<Blob> =>
+    RestAPI.blob(urlEtiquetaTarea(id, opciones), tProduccion("terminal.errImprimirEtiqueta"));

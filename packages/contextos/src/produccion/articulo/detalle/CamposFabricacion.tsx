@@ -1,15 +1,19 @@
 import { QAviso } from "@olula/componentes/atomos/qaviso.tsx";
 import { QCheckbox } from "@olula/componentes/atomos/qcheckbox.tsx";
+import { QInput } from "@olula/componentes/atomos/qinput.tsx";
 import { HookModelo } from "@olula/lib/useModelo.ts";
 import { SelectorTipoProceso } from "../../tipo_proceso/SelectorTipoProceso.tsx";
 import { FabricacionArticulo } from "../diseño.ts";
-import { validarFabricacion } from "../dominio.ts";
+import { comoBooleano } from "../../comun/dominio.ts";
+import { componentesPorLotes, faltaPorLotes, validarFabricacion } from "../dominio.ts";
 import { ComponentesFabricacion } from "./ComponentesFabricacion.tsx";
 import "./CamposFabricacion.css";
+import { useTProduccion } from "../../i18n/index.ts";
 
 /**
- * Fabricación del artículo: si se fabrica y con qué tipo de proceso (autoguardado), avisos de lo
- * que falta y la tarea de consumo de cada componente.
+ * Fabricación del artículo: si se fabrica y con qué tipo de proceso (autoguardado), si va por
+ * lotes (solo lectura: se cambia en almacén), avisos de lo que falta (entre ellos el de compuesto
+ * por lotes, que da el servidor) y la tarea de consumo y si va por lotes cada componente.
  */
 export const CamposFabricacion = ({
     modelo,
@@ -20,6 +24,7 @@ export const CamposFabricacion = ({
     entidad: FabricacionArticulo;
     recargar: () => Promise<void>;
 }) => {
+    const t = useTProduccion();
     const motivo = validarFabricacion(modelo.modelo);
     return (
     <div className="CamposFabricacion">
@@ -31,12 +36,19 @@ export const CamposFabricacion = ({
             </QAviso>
         )}
         <quimera-formulario>
-            <QCheckbox label="Fabricado" {...modelo.uiProps("fabricado")} />
+            <QCheckbox label={t("articulo.fabricado")} {...modelo.uiProps("fabricado")} />
             <SelectorTipoProceso {...modelo.uiProps("tipoProcesoId")} soloFabricacion
                 descripcionActual={entidad.tipoProceso} />
+            <QInput label={t("articulo.porLotes")} nombre="porLotes" valor={entidad.porLotes ? t("comun.si") : t("comun.no")} soloLectura />
         </quimera-formulario>
         {motivo !== true && <p className="motivo-fabricacion">{motivo}</p>}
-        {entidad.sinStock && <p className="nota">Artículo sin stock: admite tipos de proceso de modificación.</p>}
+        {/* Fabricado, el servidor ya lo avisa («Debe ir por lotes...»); sin marcar, se adelanta. */}
+        {faltaPorLotes({ ...entidad, fabricado: true }) && !comoBooleano(entidad.fabricado) && (
+            <p className="nota">
+                {t("articulo.notaPorLotes", { componentes: componentesPorLotes(entidad.componentes).map((c) => c.articuloId).join(", ") })}
+            </p>
+        )}
+        {entidad.sinStock && <p className="nota">{t("articulo.sinStock")}</p>}
         <ComponentesFabricacion articulo={entidad} recargar={recargar} />
     </div>
     );
