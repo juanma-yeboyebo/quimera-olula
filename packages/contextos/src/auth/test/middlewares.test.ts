@@ -74,11 +74,12 @@ describe("[auth-rutas_publicas-04] En una ruta pública no se comprueba el token
         expect(next).toHaveBeenCalledOnce();
     });
 
-    test("auth_rutas_publicas_04_ruta_fija_tampoco_comprueba_token", async () => {
+    test("auth_rutas_publicas_04_ruta_fija_comprueba_token_sin_redirigir", async () => {
+        comprobarToken.mockRejectedValue(new Error("token caducado"));
         const { next, resultado } = ejecutar("/login", []);
         await resultado;
 
-        expect(comprobarToken).not.toHaveBeenCalled();
+        expect(comprobarToken).toHaveBeenCalledOnce();
         expect(next).toHaveBeenCalledOnce();
     });
 });
