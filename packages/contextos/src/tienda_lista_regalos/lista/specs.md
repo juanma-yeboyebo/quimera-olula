@@ -7,7 +7,7 @@ Backend: extensión `tienda_lista_regalos` de `olula_servidor`, montada en la ap
 | Método | Ruta | Respuesta |
 |---|---|---|
 | GET | `/tienda_lista_regalos/lista?q=…` | `{datos: [{id, website_id, cliente: {codigo, nombre} \| null, nombre, publicada, creada, lineas, unidades, vendidas}], total}` |
-| GET | `/tienda_lista_regalos/lista/<id>` | `{datos: {id, website_id, cliente: {codigo, nombre} \| null, nombre, descripcion, token, slug, codigo, url, publicada, creada, lineas: [{id, referencia, descripcion, precio, cantidad, cantidad_vendida, pendiente, orden, sin_control_stock, stock, entregada, estado_pago, estado_envio, imagen: {url, alt} \| null, dedicatoria}]}}`; 404 |
+| GET | `/tienda_lista_regalos/lista/<id>` | `{datos: {id, website_id, cliente: {codigo, nombre} \| null, nombre, descripcion, token, slug, codigo, url, publicada, creada, lineas: [{id, referencia, descripcion, precio, cantidad, cantidad_vendida, pendiente, orden, sin_control_stock, stock, entregada, estado_pago, estado_envio, imagen: {url, alt} \| null}], regalos: [{carrito_id, fecha, comprador, email, telefono, dedicatoria, forma_envio, entrega_padres, total, productos: [{linea_id, referencia, descripcion, cantidad}]}]}}`; 404 |
 | POST | `/tienda_lista_regalos/lista` | body `{id_website, cliente_id?, nombre, descripcion, slug?, fecha?}` → `{id}`; 400 slug no válido |
 | PATCH | `/tienda_lista_regalos/lista/<id>` | body `{nombre, descripcion, cliente_id, publicada, slug}`; 400 slug no válido o lista publicada |
 | DELETE | `/tienda_lista_regalos/lista/<id>` | 400 si tiene unidades vendidas |
@@ -41,7 +41,7 @@ Listado paginado de las listas del website activo (el selector de website de `ti
 Filtro de texto por nombre de la lista o nombre del cliente.
 
 <!-- [lista_regalos-maestro-03] [x] -->
-Filtro por fecha de la lista, con «Desde» y «Hasta» opcionales. Se envía como `creada >= desde` y `creada < día siguiente a hasta`, para que entre todo el día de «Hasta». Lo construye `filtroListas`.
+Filtro por fecha de la lista, con «Desde» y «Hasta» opcionales. Se envía como `creada >= desde` y `creada < día siguiente a hasta`, para que entre todo el día de «Hasta». Lo construye `filtroListas`. La búsqueda, «Desde» y «Hasta» van en una sola fila sobre el listado (la búsqueda más ancha, como en Artículos web) y no se marcan como obligatorios.
 
 <!-- [lista_regalos-crear-01] [x] -->
 «Nueva lista» abre un modal con nombre, «Dirección», «Fecha» (obligatoria, rellenada con el día de hoy), cliente opcional (selector de cliente de `ventas/comun/componentes`) y descripción opcional. Envía la fecha como `fecha`. Crea la lista en el website activo y la abre en el detalle.
@@ -61,11 +61,13 @@ El menú de acciones del detalle (`QuimeraAcciones`, donde está «Borrar») añ
 <!-- antes: Pestaña «Datos»: cliente, nombre y descripción. Guardar llama a PATCH de la lista. La publicación no se cambia aquí (`lista_regalos-compartir-01`). -->
 Pestaña «Datos»: nombre, «Dirección», cliente opcional (se puede vaciar) y descripción. Guardar llama a PATCH de la lista. La publicación no se cambia aquí (`lista_regalos-compartir-01`).
 
-<!-- [lista_regalos-direccion-02] [x] -->
-En la pestaña «Datos», mientras la lista no está publicada, la «Dirección» se edita con las mismas reglas que al crearla. Debajo se ve la URL completa con el código de la lista (`…/lista/<dirección>-<código>`). Cambiar el nombre no cambia la dirección. Si la lista está publicada, la dirección es de solo lectura, con el texto «La dirección no se puede cambiar una vez publicada».
+<!-- [lista_regalos-direccion-02] [cambiada] -->
+<!-- antes: debajo se veía la URL completa con el código y, publicada, el texto «La dirección no se puede cambiar una vez publicada». -->
+En la pestaña «Datos», mientras la lista no está publicada, la «Dirección» se edita con las mismas reglas que al crearla. Cambiar el nombre no cambia la dirección. Si la lista está publicada, la dirección es de solo lectura. La URL completa no se repite aquí: está en la pestaña «Compartir».
 
-<!-- [lista_regalos-productos-01] [x] -->
-Pestaña «Productos»: tabla con las líneas en su orden: miniatura de la foto, referencia, descripción, precio con IVA, estado de pago, estado de envío y dedicatoria. Ya no muestra cantidad, vendidas, pendiente ni stock.
+<!-- [lista_regalos-productos-01] [cambiada] -->
+<!-- antes: … precio con IVA, estado de pago, estado de envío y dedicatoria. -->
+Pestaña «Productos»: tabla con las líneas en su orden: miniatura de la foto, referencia, descripción, precio con IVA, estado de pago y estado de envío. La dedicatoria es del pedido y sale en «Regalos» (`lista_regalos-regalos-01`). Ya no muestra cantidad, vendidas, pendiente ni stock.
 - **Foto:** la `imagen` de la línea (`lista-consulta-10`) en miniatura, como en el maestro de artículos web de `tienda_admin`. Si no tiene, una `QEtiqueta` `advertencia` «Sin foto».
 - **Estado de pago:** `QEtiqueta` «Pendiente» (`gris`), «Reservado» (`advertencia`), «Pagado tarjeta» o «Pagado TPV» (`exito`).
 - **Estado de envío:** `QEtiqueta` «Pendiente» (`gris`), «Por entregar a comprador» o «Por entregar a padres» (`primario`), «Entregado» (`exito`).
@@ -95,8 +97,23 @@ Una línea «Por entregar a comprador» o «Por entregar a padres» tiene la acc
 <!-- [lista_regalos-productos-08] [x] -->
 Una línea «Reservado» que no esté entregada tiene la acción «Liberar». Pide confirmación en un modal (`liberar_linea/LiberarLineaListaRegalos.tsx`, como `borrar_linea`) con el texto «El producto vuelve a quedar pendiente en la lista. La venta de TPV no se anula: anúlala en el TPV si hace falta». Al aceptar llama a POST `…/linea/<idlinea>/liberar` y recarga la lista. El 400 se muestra en el modal.
 
-<!-- [lista_regalos-productos-09] [x] -->
-Si la línea tiene `dedicatoria`, la columna «Dedicatoria» muestra una marca «Dedicatoria» con el texto como `title`, para verlo al pasar el ratón. Al pulsarla se abre un modal de solo lectura con el texto completo y «Cerrar». Pulsar la marca o las acciones no abre el modal de edición de la línea.
+<!-- [lista_regalos-productos-09] [eliminada] -->
+<!-- antes: columna «Dedicatoria» en la tabla de líneas, con modal de solo lectura. Sustituida por `lista_regalos-regalos-01`. -->
+
+<!-- [lista_regalos-fecha-01] [nueva] -->
+La fecha de la lista (la que se elige al crearla, que el servidor devuelve como `creada`) se ve en `dd/mm/aaaa`, sin hora, con una función pura de `dominio.ts`: en la tarjeta del maestro junto al cliente, como columna «Fecha» en la tabla y en la pestaña «Datos» como campo de solo lectura, en la misma fila que el cliente. No se puede cambiar.
+
+<!-- [lista_regalos-productos-10] [nueva] -->
+La marca «Sin foto» de una línea es un enlace a la pantalla de artículos web con ese artículo abierto (`/tienda_admin/articulo?id=<referencia>`, URL de una función pura de `dominio.ts`), con el `title` «Añadir fotos en Artículos web», para subirle las fotos. Pulsarla no abre el modal de edición de la línea.
+
+<!-- [lista_regalos-regalos-01] [nueva] -->
+Pestaña «Regalos», entre «Productos» y «Compartir»: un bloque por cada pedido que compró o reservó productos de la lista (`regalos` del detalle, `lista-consulta-11` del servidor), en el orden del servidor (el más reciente primero). Cada bloque muestra:
+- cabecera: comprador («Sin nombre» si no tiene), fecha (con hora si el servidor la da), total del pedido en euros y la forma de envío como `QEtiqueta` (`primario` si es entrega a los padres, `gris` si no);
+- email y teléfono, si los tiene;
+- los productos de la lista de ese pedido: cantidad × descripción y referencia;
+- la dedicatoria completa, respetando los saltos de línea, o «Sin dedicatoria».
+
+Sin regalos, un `QAviso` `info` «Todavía nadie ha comprado productos de esta lista.». Es de solo lectura.
 
 <!-- [lista_regalos-compartir-01] [x] -->
 Pestaña «Compartir» de una lista publicada: el enlace público de la lista (`url` del detalle) en un campo de solo lectura, con «Copiar enlace» (portapapeles y aviso «Enlace copiado») y «Abrir» en una pestaña nueva.

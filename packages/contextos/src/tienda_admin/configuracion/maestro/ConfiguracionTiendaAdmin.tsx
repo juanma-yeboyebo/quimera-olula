@@ -1,5 +1,6 @@
 import { QBoton } from "@olula/componentes/atomos/qboton.tsx";
 import { QInput } from "@olula/componentes/atomos/qinput.tsx";
+import { Tab, Tabs } from "@olula/componentes/detalle/tabs/Tabs.tsx";
 import { ContextoError } from "@olula/lib/contexto.ts";
 import { useModelo } from "@olula/lib/useModelo.ts";
 import { useCallback, useContext, useEffect, useMemo, useState } from "react";
@@ -8,13 +9,13 @@ import { AgenteTpv } from "#/tpv/comun/componentes/AgenteTpv.tsx";
 import { PuntoVentaTpv } from "#/tpv/comun/componentes/PuntoVentaTpv.tsx";
 import { SelectorWebsite } from "../../comun/componentes/SelectorWebsite.tsx";
 import { useWebsiteActivo } from "../../comun/website_store.ts";
+import { MaestroConDetalleFormaEnvio } from "../../forma_envio/maestro/MaestroConDetalleFormaEnvio.tsx";
+import { MaestroConDetalleFormaPago } from "../../forma_pago/maestro/MaestroConDetalleFormaPago.tsx";
 import { WebsiteConfiguracion } from "../diseño.ts";
 import {
     cambiosDeEdicion,
     edicionDeWebsite,
     metaEdicionConfiguracion,
-    seccionesProximamente,
-    TEXTO_CONFIGURACION_PROXIMAMENTE,
 } from "../dominio.ts";
 import { getWebsiteConfiguracion, patchWebsiteConfiguracion } from "../infraestructura.ts";
 import "./ConfiguracionTiendaAdmin.css";
@@ -38,33 +39,37 @@ const FormularioWebsite = ({
     };
 
     return (
-        <>
-            <section className="ConfiguracionTiendaAdmin-seccion">
+        <div className="ConfiguracionTiendaAdmin-general">
+            <section className="ConfiguracionTiendaAdmin-grupo">
                 <h3>Datos de la tienda</h3>
                 <quimera-formulario>
                     <QInput label="Código" nombre="codigo" valor={website.codigo} soloLectura />
                     <QInput label="Nombre" nombre="nombre" valor={website.nombre} soloLectura />
                 </quimera-formulario>
             </section>
-            <section className="ConfiguracionTiendaAdmin-seccion">
+            <section className="ConfiguracionTiendaAdmin-grupo">
                 <h3>Ventas en tienda (TPV)</h3>
+                <p className="ConfiguracionTiendaAdmin-ayuda">
+                    Punto de venta y agente de las ventas de TPV que se crean con los pedidos pagados en tienda.
+                </p>
                 <quimera-formulario>
                     <PuntoVentaTpv {...uiProps("tpvPuntoVentaId")} />
                     <AgenteTpv {...uiProps("tpvAgenteId")} />
                 </quimera-formulario>
             </section>
-            <section className="ConfiguracionTiendaAdmin-seccion">
+            <section className="ConfiguracionTiendaAdmin-grupo">
                 <h3>Notificaciones</h3>
+                <p className="ConfiguracionTiendaAdmin-ayuda">Usuario que recibe los avisos de la tienda.</p>
                 <quimera-formulario>
                     <Usuario {...uiProps("usuarioNotificacionesId", "nombreUsuarioNotificaciones")} />
                 </quimera-formulario>
             </section>
-            <div className="botones maestro-botones">
+            <div className="ConfiguracionTiendaAdmin-botones">
                 <QBoton onClick={guardar} deshabilitado={!modificado}>
                     Guardar
                 </QBoton>
             </div>
-        </>
+        </div>
     );
 };
 
@@ -85,26 +90,21 @@ export const ConfiguracionTiendaAdmin = () => {
 
     return (
         <div className="ConfiguracionTiendaAdmin">
-            <h2>Configuración de la tienda</h2>
-            <SelectorWebsite />
-            {website && <FormularioWebsite key={website.id} website={website} onGuardado={cargar} />}
-            {seccionesProximamente.map((seccion) => (
-                <section key={seccion.titulo} className="ConfiguracionTiendaAdmin-seccion">
-                    <h3>{seccion.titulo}</h3>
-                    <p className="ConfiguracionTiendaAdmin-aviso">{TEXTO_CONFIGURACION_PROXIMAMENTE}</p>
-                    <quimera-formulario>
-                        {seccion.campos.map((campo) => (
-                            <QInput
-                                key={campo}
-                                label={campo}
-                                nombre={`${seccion.titulo}-${campo}`}
-                                valor=""
-                                deshabilitado
-                            />
-                        ))}
-                    </quimera-formulario>
-                </section>
-            ))}
+            <header className="ConfiguracionTiendaAdmin-cabecera">
+                <h2>Configuración de la tienda</h2>
+                <SelectorWebsite />
+            </header>
+            <Tabs
+                children={[
+                    <Tab
+                        key="tab-general"
+                        label="General"
+                        children={website && <FormularioWebsite key={website.id} website={website} onGuardado={cargar} />}
+                    />,
+                    <Tab key="tab-formas-pago" label="Formas de pago" children={<MaestroConDetalleFormaPago embebido />} />,
+                    <Tab key="tab-formas-envio" label="Formas de envío" children={<MaestroConDetalleFormaEnvio embebido />} />,
+                ]}
+            />
         </div>
     );
 };

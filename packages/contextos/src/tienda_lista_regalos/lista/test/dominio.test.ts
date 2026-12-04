@@ -37,7 +37,9 @@ import {
     presentacionEstadoEnvio,
     presentacionEstadoPago,
     TEXTO_LIBERAR_LINEA,
+    textoFechaLista,
     totalesLista,
+    urlArticuloWeb,
 } from "#/tienda_lista_regalos/lista/dominio.ts";
 import { slugDesdeTexto } from "#/tienda_admin/comun/dominio.ts";
 
@@ -56,7 +58,6 @@ const linea = (id: string, extra: Partial<LineaListaRegalos> = {}): LineaListaRe
     estadoPago: "PENDIENTE",
     estadoEnvio: "PENDIENTE",
     imagen: null,
-    dedicatoria: null,
     ...extra,
 });
 
@@ -73,6 +74,7 @@ const lista = (extra: Partial<ListaRegalos> = {}): ListaRegalos => ({
     publicada: false,
     creada: "2026-11-01T10:00:00",
     lineas: [linea("1"), linea("2", { cantidad: 3, cantidadVendida: 1, pendiente: 2 })],
+    regalos: [],
     ...extra,
 });
 
@@ -221,6 +223,27 @@ describe("[lista_regalos-productos-01] Tabla de productos", () => {
         for (const [estadoEnvio, texto, variante] of casos) {
             expect(presentacionEstadoEnvio(linea("1", { estadoEnvio }))).toEqual({ texto, variante });
         }
+    });
+});
+
+describe("[lista_regalos-fecha-01] Fecha de la lista", () => {
+    test("lista_regalos_fecha_01_dia_mes_anyo_sin_hora", () => {
+        expect(textoFechaLista("2026-11-01T10:00:00")).toBe("01/11/2026");
+        expect(textoFechaLista("2026-11-01")).toBe("01/11/2026");
+    });
+
+    test("lista_regalos_fecha_01_sin_fecha_texto_vacio", () => {
+        expect(textoFechaLista("")).toBe("");
+    });
+});
+
+describe("[lista_regalos-productos-10] Sin foto lleva a Artículos web", () => {
+    test("lista_regalos_productos_10_url_del_articulo_web_por_referencia", () => {
+        expect(urlArticuloWeb("00011654")).toBe("/tienda_admin/articulo?id=00011654");
+    });
+
+    test("lista_regalos_productos_10_la_referencia_va_codificada", () => {
+        expect(urlArticuloWeb("A B/1")).toBe("/tienda_admin/articulo?id=A%20B%2F1");
     });
 });
 

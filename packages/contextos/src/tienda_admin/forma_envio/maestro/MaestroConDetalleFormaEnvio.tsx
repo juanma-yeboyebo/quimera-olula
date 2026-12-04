@@ -43,7 +43,7 @@ const TarjetaFormaEnvio = (forma: FormaEnvioTienda) => (
     </div>
 );
 
-export const MaestroConDetalleFormaEnvio = () => {
+export const MaestroConDetalleFormaEnvio = ({ embebido = false }: { embebido?: boolean }) => {
     const id = getIdUrlParams();
 
     const { ctx, emitir } = useMaquina(getMaquina, {
@@ -67,8 +67,12 @@ export const MaestroConDetalleFormaEnvio = () => {
             <MaestroDetalle<FormaEnvioTienda>
                 Maestro={
                     <>
-                        <h2>Formas de envío</h2>
-                        <SelectorWebsite />
+                        {!embebido && (
+                            <>
+                                <h2>Formas de envío</h2>
+                                <SelectorWebsite />
+                            </>
+                        )}
                         <Listado<FormaEnvioTienda>
                             metaTabla={metaTablaFormaEnvio}
                             mostrarFiltros={false}

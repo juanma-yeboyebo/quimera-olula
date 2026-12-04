@@ -47,6 +47,7 @@ export const listaRegalosVacia = (): ListaRegalos => ({
     publicada: false,
     creada: "",
     lineas: [],
+    regalos: [],
 });
 
 export const filtrosListaRegalosIniciales: FiltrosListaRegalos = {
@@ -256,4 +257,12 @@ export const mensajeError400 = (error: unknown): string | null => {
     return typeof e.descripcion === "string" && e.descripcion !== ""
         ? e.descripcion
         : e.nombre ?? "Datos no válidos";
+};
+
+export const urlArticuloWeb = (referencia: string): string =>
+    `/tienda_admin/articulo?id=${encodeURIComponent(referencia)}`;
+
+export const textoFechaLista = (creada: string): string => {
+    const [anyo, mes, dia] = creada.slice(0, 10).split("-");
+    return anyo && mes && dia ? `${dia}/${mes}/${anyo}` : "";
 };

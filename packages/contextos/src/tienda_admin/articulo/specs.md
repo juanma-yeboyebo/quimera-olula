@@ -18,6 +18,9 @@
 <!-- [tienda_admin-articulo-maestro-01] [nueva] -->
 Listado paginado de artículos del website activo con miniatura, referencia, descripción y distintivos «Publicado» / «No publicado», «Oculto» (publicado pero no visible) y «Destacado».
 
+<!-- [tienda_admin-articulo-maestro-04] [nueva] -->
+Al abrir la pantalla con `?id=<referencia>` (por ejemplo, desde «Sin foto» de una lista de regalo) se abre el detalle de ese artículo y se mantiene. La primera carga del website activo no quita la selección; cambiar después de website sí la quita.
+
 <!-- [tienda_admin-articulo-maestro-03] [x] -->
 El maestro tiene la columna «Stock» con el disponible en el almacén del website activo (`articulo_web-lista-03`), o «Sin control» si el artículo no controla stock. Si el artículo está publicado y su stock es 0 o menos, el número va en una `QEtiqueta` `advertencia`.
 

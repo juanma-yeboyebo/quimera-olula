@@ -18,6 +18,7 @@ import {
     PatchListaRegalos,
     PostLineaListaRegalos,
     PostListaRegalos,
+    RegaloListaRegalos,
 } from "./diseño.ts";
 import { criteriaListas } from "./dominio.ts";
 
@@ -55,7 +56,24 @@ export interface LineaListaApi {
     estado_pago?: EstadoPagoLineaLista;
     estado_envio?: EstadoEnvioLineaLista;
     imagen?: { url: string; alt: string | null } | null;
-    dedicatoria?: string | null;
+}
+
+export interface RegaloListaApi {
+    carrito_id: number;
+    fecha: string | null;
+    comprador: string | null;
+    email: string | null;
+    telefono: string | null;
+    dedicatoria: string | null;
+    forma_envio: string | null;
+    entrega_padres: boolean;
+    total: number;
+    productos: {
+        linea_id: number;
+        referencia: string;
+        descripcion: string | null;
+        cantidad: number;
+    }[];
 }
 
 export interface ListaApi {
@@ -71,6 +89,7 @@ export interface ListaApi {
     publicada: boolean;
     creada: string;
     lineas: LineaListaApi[];
+    regalos?: RegaloListaApi[];
 }
 
 const clienteDesdeApi = (c: ClienteListaApi | null) =>
@@ -103,7 +122,24 @@ export const lineaListaDesdeApi = (l: LineaListaApi, indice: number): LineaLista
     estadoPago: l.estado_pago ?? "PENDIENTE",
     estadoEnvio: l.estado_envio ?? "PENDIENTE",
     imagen: l.imagen ? { url: l.imagen.url, alt: l.imagen.alt ?? "" } : null,
-    dedicatoria: l.dedicatoria || null,
+});
+
+export const regaloListaDesdeApi = (r: RegaloListaApi): RegaloListaRegalos => ({
+    carritoId: String(r.carrito_id),
+    fecha: r.fecha,
+    comprador: r.comprador ?? "",
+    email: r.email ?? "",
+    telefono: r.telefono ?? "",
+    dedicatoria: r.dedicatoria || null,
+    formaEnvio: r.forma_envio ?? "",
+    entregaPadres: r.entrega_padres,
+    total: r.total,
+    productos: r.productos.map((p) => ({
+        lineaId: String(p.linea_id),
+        referencia: p.referencia,
+        descripcion: p.descripcion ?? "",
+        cantidad: p.cantidad,
+    })),
 });
 
 export const listaDesdeApi = (l: ListaApi): ListaRegalos => ({
@@ -119,6 +155,7 @@ export const listaDesdeApi = (l: ListaApi): ListaRegalos => ({
     publicada: l.publicada,
     creada: l.creada,
     lineas: l.lineas.map(lineaListaDesdeApi),
+    regalos: (l.regalos ?? []).map(regaloListaDesdeApi),
 });
 
 export const nuevaListaAApi = (websiteId: number, n: NuevaListaRegalos) => ({

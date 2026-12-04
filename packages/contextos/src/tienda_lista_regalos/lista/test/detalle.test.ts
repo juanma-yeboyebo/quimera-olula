@@ -18,13 +18,13 @@ const { getMaquina } = await import("#/tienda_lista_regalos/lista/detalle/maquin
 const linea = (id: string, orden: number, extra: Partial<LineaListaRegalos> = {}): LineaListaRegalos => ({
     id, referencia: `R${id}`, descripcion: "", precio: 10, cantidad: 2,
     cantidadVendida: 0, pendiente: 2, orden, sinControlStock: false, stock: 5, entregada: false,
-    estadoPago: "PENDIENTE", estadoEnvio: "PENDIENTE", imagen: null, dedicatoria: null, ...extra,
+    estadoPago: "PENDIENTE", estadoEnvio: "PENDIENTE", imagen: null, ...extra,
 });
 
 const lista = (extra: Partial<ListaRegalos> = {}): ListaRegalos => ({
     id: "7", websiteId: 1, cliente: { codigo: "C1", nombre: "Ana" }, nombre: "Boda",
     descripcion: "", token: "tok", slug: "boda", codigo: "abc123", url: "https://tienda/lista/tok", publicada: false,
-    creada: "2026-11-01", lineas: [linea("1", 1), linea("2", 2), linea("3", 3)], ...extra,
+    creada: "2026-11-01", lineas: [linea("1", 1), linea("2", 2), linea("3", 3)], regalos: [], ...extra,
 });
 
 const abierto = (extra: Partial<ContextoDetalleListaRegalos> = {}): ContextoDetalleListaRegalos => {

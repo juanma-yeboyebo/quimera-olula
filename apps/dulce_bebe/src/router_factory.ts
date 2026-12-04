@@ -2,6 +2,8 @@ import { RouterFactoryAuthOlula } from '#/auth/router_factory.ts';
 import { MaestroConDetalleCredencialExterna } from '#/comun/credencial_externa/maestro/MaestroConDetalleCredencialExterna.tsx';
 import { MaestroConDetalleArticuloWeb } from '#/tienda_admin/articulo/maestro/MaestroConDetalleArticuloWeb.tsx';
 import { MaestroConDetalleCategoriaTiendaAdmin } from '#/tienda_admin/categoria/maestro/MaestroConDetalleCategoriaTiendaAdmin.tsx';
+import { ConfiguracionTiendaAdmin } from '#/tienda_admin/configuracion/maestro/ConfiguracionTiendaAdmin.tsx';
+import { MaestroConDetalleFormaEnvio } from '#/tienda_admin/forma_envio/maestro/MaestroConDetalleFormaEnvio.tsx';
 import { MaestroConDetalleFormaPago } from '#/tienda_admin/forma_pago/maestro/MaestroConDetalleFormaPago.tsx';
 import { RouterFactoryTiendaListaRegalos } from '#/tienda_lista_regalos/router_factory.ts';
 import { RouterFactoryTpvOlula } from '#/tpv/router_factory.ts';
@@ -30,6 +32,8 @@ export class RouterFactoryDulceBebe {
             "tienda_admin/articulo": MaestroConDetalleArticuloWeb,
             "tienda_admin/categoria": MaestroConDetalleCategoriaTiendaAdmin,
             "tienda_admin/forma_pago": MaestroConDetalleFormaPago,
+            "tienda_admin/forma_envio": MaestroConDetalleFormaEnvio,
+            "tienda_admin/configuracion": ConfiguracionTiendaAdmin,
         },
     };
     TiendaListaRegalos = RouterFactoryTiendaListaRegalos;

@@ -14,6 +14,7 @@ import { LineasListaRegalos } from "./lineas/LineasListaRegalos.tsx";
 import { getMaquina } from "./maquina.ts";
 import { TabCompartir } from "./TabCompartir.tsx";
 import { TabDatos } from "./TabDatos.tsx";
+import { TabRegalos } from "./TabRegalos.tsx";
 
 export const DetalleListaRegalos = ({
     id,
@@ -87,6 +88,11 @@ export const DetalleListaRegalos = ({
                                     publicar={emitir}
                                 />
                             }
+                        />,
+                        <Tab
+                            key="tab-regalos"
+                            label="Regalos"
+                            children={<TabRegalos regalos={lista.regalos} />}
                         />,
                         <Tab
                             key="tab-compartir"

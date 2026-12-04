@@ -90,7 +90,7 @@ describe("[lista_regalos-detalle-01] Lectura y borrado de la lista", () => {
             id: "11", referencia: "R1", descripcion: "", precio: 12.5,
             cantidad: 2, cantidadVendida: 2, pendiente: 0, orden: 1,
             sinControlStock: false, stock: 0, entregada: false,
-            estadoPago: "PENDIENTE", estadoEnvio: "PENDIENTE", imagen: null, dedicatoria: null,
+            estadoPago: "PENDIENTE", estadoEnvio: "PENDIENTE", imagen: null,
         });
     });
 
@@ -100,13 +100,34 @@ describe("[lista_regalos-detalle-01] Lectura y borrado de la lista", () => {
             lineas: [{
                 ...listaApi.lineas[0], entregada: true, estado_pago: "PAGADO_TPV" as const,
                 estado_envio: "ENTREGADO" as const, imagen: { url: "https://cdn/cuna.jpg", alt: null },
-                dedicatoria: "Para el bebé",
             }],
         });
         expect(l.lineas[0]).toMatchObject({
             entregada: true, estadoPago: "PAGADO_TPV", estadoEnvio: "ENTREGADO",
-            imagen: { url: "https://cdn/cuna.jpg", alt: "" }, dedicatoria: "Para el bebé",
+            imagen: { url: "https://cdn/cuna.jpg", alt: "" },
         });
+    });
+
+    test("lista_regalos_regalos_01_sin_regalos_en_la_respuesta_queda_vacia", () => {
+        expect(infra.listaDesdeApi(listaApi).regalos).toEqual([]);
+    });
+
+    test("lista_regalos_regalos_01_convierte_los_regalos_por_pedido", () => {
+        const l = infra.listaDesdeApi({
+            ...listaApi,
+            regalos: [{
+                carrito_id: 31, fecha: "2026-12-01T10:30:00", comprador: "Luis", email: null,
+                telefono: "600000000", dedicatoria: "", forma_envio: null, entrega_padres: false,
+                total: 45.5,
+                productos: [{ linea_id: 11, referencia: "R1", descripcion: null, cantidad: 1 }],
+            }],
+        });
+        expect(l.regalos).toEqual([{
+            carritoId: "31", fecha: "2026-12-01T10:30:00", comprador: "Luis", email: "",
+            telefono: "600000000", dedicatoria: null, formaEnvio: "", entregaPadres: false,
+            total: 45.5,
+            productos: [{ lineaId: "11", referencia: "R1", descripcion: "", cantidad: 1 }],
+        }]);
     });
 
     test("lista_regalos_productos_01_convierte_el_stock_de_la_linea", () => {

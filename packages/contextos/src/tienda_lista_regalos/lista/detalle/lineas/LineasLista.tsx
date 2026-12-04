@@ -2,10 +2,10 @@ import { QBoton } from "@olula/componentes/atomos/qboton.tsx";
 import { QEtiqueta } from "@olula/componentes/atomos/qetiqueta.tsx";
 import { MetaTabla } from "@olula/componentes/atomos/qtabla.tsx";
 import { ListadoSemiControlado } from "@olula/componentes/maestro/ListadoSemiControlado.tsx";
-import { QModal } from "@olula/componentes/moleculas/qmodal.tsx";
 import { EmitirEvento } from "@olula/lib/diseño.ts";
 import { criteriaDefecto } from "@olula/lib/dominio.js";
-import { MouseEvent, useState } from "react";
+import { MouseEvent } from "react";
+import { Link } from "react-router";
 import { LineaListaRegalos } from "../../diseño.ts";
 import {
     lineaEntregable,
@@ -15,6 +15,7 @@ import {
     PresentacionEstadoLinea,
     presentacionEstadoEnvio,
     presentacionEstadoPago,
+    urlArticuloWeb,
 } from "../../dominio.ts";
 
 export const LineasLista = ({
@@ -26,16 +27,13 @@ export const LineasLista = ({
     seleccionada?: string;
     publicar: EmitirEvento;
 }) => {
-    const [dedicatoria, setDedicatoria] = useState<string | null>(null);
-
     const setSeleccionada = (linea: LineaListaRegalos) => {
         publicar("linea_seleccionada", linea);
     };
 
     return (
-        <>
         <ListadoSemiControlado
-            metaTabla={getMetaTablaLineas(lineas, publicar, setDedicatoria)}
+            metaTabla={getMetaTablaLineas(lineas, publicar)}
             entidades={lineas}
             totalEntidades={lineas.length}
             cargando={false}
@@ -46,15 +44,6 @@ export const LineasLista = ({
             modo="tabla"
             modosDisponibles={["tabla"]}
         />
-        {dedicatoria !== null && (
-            <QModal nombre="dedicatoriaLineaListaRegalos" titulo="Dedicatoria" abierto={true} onCerrar={() => setDedicatoria(null)}>
-                <p className="LineasListaRegalos-dedicatoria">{dedicatoria}</p>
-                <div className="botones">
-                    <QBoton onClick={() => setDedicatoria(null)}>Cerrar</QBoton>
-                </div>
-            </QModal>
-        )}
-        </>
     );
 };
 
@@ -142,13 +131,18 @@ const Foto = ({ linea }: { linea: LineaListaRegalos }) =>
     linea.imagen ? (
         <img className="LineasListaRegalos-miniatura" src={linea.imagen.url} alt={linea.imagen.alt} loading="lazy" />
     ) : (
-        <QEtiqueta variante="advertencia">Sin foto</QEtiqueta>
+        <Link
+            to={urlArticuloWeb(linea.referencia)}
+            title="Añadir fotos en Artículos web"
+            onClick={(evento) => evento.stopPropagation()}
+        >
+            <QEtiqueta variante="advertencia">Sin foto</QEtiqueta>
+        </Link>
     );
 
 const getMetaTablaLineas = (
     lineas: LineaListaRegalos[],
     publicar: EmitirEvento,
-    verDedicatoria: (texto: string) => void,
 ): MetaTabla<LineaListaRegalos> => [
     { id: "imagen", cabecera: "Foto", render: (l: LineaListaRegalos) => <Foto linea={l} /> },
     { id: "referencia", cabecera: "Referencia", estilo: "secundario" },
@@ -163,23 +157,6 @@ const getMetaTablaLineas = (
         id: "estadoEnvio",
         cabecera: "Envío",
         render: (l: LineaListaRegalos) => <Estado estado={presentacionEstadoEnvio(l)} />,
-    },
-    {
-        id: "dedicatoria",
-        cabecera: "Dedicatoria",
-        render: (l: LineaListaRegalos) =>
-            l.dedicatoria ? (
-                <QBoton
-                    variante="texto"
-                    tamaño="pequeño"
-                    props={{ title: l.dedicatoria }}
-                    onClick={sinPropagar(() => verDedicatoria(l.dedicatoria ?? ""))}
-                >
-                    Dedicatoria
-                </QBoton>
-            ) : (
-                ""
-            ),
     },
     {
         id: "acciones",

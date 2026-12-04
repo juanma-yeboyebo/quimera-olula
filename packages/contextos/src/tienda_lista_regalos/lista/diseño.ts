@@ -18,6 +18,27 @@ export interface ListaRegalos extends Entidad {
     publicada: boolean;
     creada: string;
     lineas: LineaListaRegalos[];
+    regalos: RegaloListaRegalos[];
+}
+
+export interface ProductoRegaloListaRegalos {
+    lineaId: string;
+    referencia: string;
+    descripcion: string;
+    cantidad: number;
+}
+
+export interface RegaloListaRegalos {
+    carritoId: string;
+    fecha: string | null;
+    comprador: string;
+    email: string;
+    telefono: string;
+    dedicatoria: string | null;
+    formaEnvio: string;
+    entregaPadres: boolean;
+    total: number;
+    productos: ProductoRegaloListaRegalos[];
 }
 
 export type EstadoPagoLineaLista = "PENDIENTE" | "RESERVADO" | "PAGADO_TARJETA" | "PAGADO_TPV";
@@ -44,7 +65,6 @@ export interface LineaListaRegalos extends Entidad {
     estadoPago: EstadoPagoLineaLista;
     estadoEnvio: EstadoEnvioLineaLista;
     imagen: ImagenLineaListaRegalos | null;
-    dedicatoria: string | null;
 }
 
 export interface TotalesListaRegalos {

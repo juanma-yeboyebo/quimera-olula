@@ -10,7 +10,7 @@ vi.mock("@olula/lib/api/rest_api.ts", () => ({
     },
 }));
 
-const { cambiosDeEdicion, edicionDeWebsite, seccionesProximamente, TEXTO_CONFIGURACION_PROXIMAMENTE } =
+const { cambiosDeEdicion, edicionDeWebsite } =
     await import("#/tienda_admin/configuracion/dominio.ts");
 const infra = await import("#/tienda_admin/configuracion/infraestructura.ts");
 
@@ -35,11 +35,6 @@ describe("[tienda_admin-configuracion-01] Configuración del website activo", ()
             id: 1, codigo: "dulce_bebe", nombre: "Dulce Bebé",
             tpvPuntoVentaId: "PV1", tpvAgenteId: null, usuarioNotificacionesId: "ana",
         });
-    });
-
-    test("tienda_admin_configuracion_01_las_secciones_pendientes_siguen_proximamente", () => {
-        expect(seccionesProximamente.map((s) => s.titulo)).toEqual(["Envío gratis", "Aviso superior", "Menú"]);
-        expect(TEXTO_CONFIGURACION_PROXIMAMENTE).toBe("Disponible próximamente");
     });
 });
 

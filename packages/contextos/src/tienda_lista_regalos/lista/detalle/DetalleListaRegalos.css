@@ -1,6 +1,7 @@
 .DetalleListaRegalos {
     .TabDatos,
     .TabCompartir,
+    .TabRegalos,
     .LineasListaRegalos {
         display: flex;
         flex-direction: column;
@@ -13,8 +14,44 @@
             grid-column: 1 / span 6;
         }
 
-        quimera-input[nombre="nombre"] {
+        quimera-input[nombre="nombre"],
+        quimera-input[nombre="fecha"] {
             grid-column: span 6;
         }
+    }
+
+    .TabRegalos-regalo {
+        display: flex;
+        flex-direction: column;
+        gap: var(--espaciado-xs);
+        padding: var(--espaciado-s) var(--espaciado-m);
+        border: 1px solid var(--color-borde-sutil);
+        border-radius: 6px;
+    }
+
+    .TabRegalos-cabecera {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--espaciado-s);
+    }
+
+    .TabRegalos-contacto,
+    .TabRegalos-referencia,
+    .TabRegalos-sin-dedicatoria {
+        color: var(--color-texto-secundario);
+    }
+
+    .TabRegalos-productos {
+        margin: 0;
+        padding-left: var(--espaciado-m);
+    }
+
+    .TabRegalos-dedicatoria {
+        margin: 0;
+        padding-left: var(--espaciado-s);
+        border-left: 3px solid var(--color-borde-sutil);
+        font-style: italic;
+        white-space: pre-wrap;
     }
 }

@@ -27,7 +27,7 @@ class FactoryTiendaAdminDulceBebe {
         "Tienda online": menuTiendaAdmin["Tienda online"],
         "Tienda online/Artículos web": menuTiendaAdmin["Tienda online/Artículos web"],
         "Tienda online/Categorías": menuTiendaAdmin["Tienda online/Categorías"],
-        "Tienda online/Formas de pago": menuTiendaAdmin["Tienda online/Formas de pago"],
+        "Tienda online/Configuración": menuTiendaAdmin["Tienda online/Configuración"],
     };
 }
 

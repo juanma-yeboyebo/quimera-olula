@@ -20,7 +20,10 @@ export const cambiarWebsite: ProcesarMaestro = async (contexto, payload) => {
         ...contexto,
         filtros: { ...contexto.filtros, websiteId, categoriaId: null },
         opcionesCategoria: opcionesFiltroCategoria(arbol),
-        articulos: { ...contexto.articulos, activo: undefined },
+        articulos: {
+            ...contexto.articulos,
+            activo: contexto.filtros.websiteId === null ? contexto.articulos.activo : undefined,
+        },
     };
 };
 

@@ -80,6 +80,19 @@ describe("[tienda_admin-articulo-maestro-01] El maestro lista los artículos del
     });
 });
 
+describe("[tienda_admin-articulo-maestro-04] Abrir un artículo desde la URL", () => {
+    test("tienda_admin_articulo_maestro_04_el_primer_website_conserva_el_articulo_de_la_url", async () => {
+        getArbolCategorias.mockResolvedValue([]);
+        const base = ctx();
+        const contexto = ctx({
+            filtros: { ...filtrosArticuloIniciales, websiteId: null },
+            articulos: { ...base.articulos, activo: "00000182" },
+        });
+        const r = (await m.cambiarWebsite(contexto, 1)) as ContextoMaestroArticulo;
+        expect(r.articulos.activo).toBe("00000182");
+    });
+});
+
 describe("[tienda_admin-articulo-maestro-02] Cambiar un filtro vuelve a la primera página", () => {
     test("tienda_admin_articulo_maestro_02_fusiona_los_filtros_y_reinicia_la_pagina", async () => {
         const base = ctx();

@@ -1,6 +1,6 @@
 .ListaRegalos-filtros {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
     gap: var(--espaciado-s);
     margin-bottom: 8px;
 }

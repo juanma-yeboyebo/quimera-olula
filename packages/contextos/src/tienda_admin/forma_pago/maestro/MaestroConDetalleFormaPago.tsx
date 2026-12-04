@@ -44,7 +44,7 @@ const TarjetaFormaPago = (forma: FormaPagoTienda) => (
     </div>
 );
 
-export const MaestroConDetalleFormaPago = () => {
+export const MaestroConDetalleFormaPago = ({ embebido = false }: { embebido?: boolean }) => {
     const id = getIdUrlParams();
 
     const { ctx, emitir } = useMaquina(getMaquina, {
@@ -68,8 +68,12 @@ export const MaestroConDetalleFormaPago = () => {
             <MaestroDetalle<FormaPagoTienda>
                 Maestro={
                     <>
-                        <h2>Formas de pago</h2>
-                        <SelectorWebsite />
+                        {!embebido && (
+                            <>
+                                <h2>Formas de pago</h2>
+                                <SelectorWebsite />
+                            </>
+                        )}
                         <Listado<FormaPagoTienda>
                             metaTabla={metaTablaFormaPago}
                             mostrarFiltros={false}

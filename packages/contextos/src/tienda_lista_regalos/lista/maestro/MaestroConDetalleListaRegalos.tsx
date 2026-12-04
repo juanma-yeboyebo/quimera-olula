@@ -19,6 +19,7 @@ import {
     distintivoPublicacion,
     filtrosListaRegalosIniciales,
     textoCliente,
+    textoFechaLista,
     textoVendidas,
 } from "../dominio.ts";
 import "./MaestroConDetalleListaRegalos.css";
@@ -31,6 +32,7 @@ const Distintivo = ({ publicada }: { publicada: boolean }) => (
 const metaTablaListaRegalos: MetaTabla<ItemListaRegalos> = [
     { id: "nombre", cabecera: "Nombre", estilo: "destacado" },
     { id: "cliente_nombre", cabecera: "Cliente", render: (l: ItemListaRegalos) => textoCliente(l) },
+    { id: "creada", cabecera: "Fecha", render: (l: ItemListaRegalos) => textoFechaLista(l.creada) },
     { id: "publicada", cabecera: "Estado", render: (l: ItemListaRegalos) => <Distintivo publicada={l.publicada} /> },
     { id: "vendidas", cabecera: "Vendidas", render: (l: ItemListaRegalos) => textoVendidas(l) },
 ];
@@ -43,6 +45,9 @@ const TarjetaListaRegalos = (lista: ItemListaRegalos) => (
         </div>
         <div className="ListaRegalos-tarjeta-fila">
             <span>{textoCliente(lista)}</span>
+            <span>{textoFechaLista(lista.creada)}</span>
+        </div>
+        <div className="ListaRegalos-tarjeta-fila">
             <span>{textoVendidas(lista)}</span>
         </div>
     </div>
@@ -79,6 +84,7 @@ export const MaestroConDetalleListaRegalos = () => {
                             <QInput
                                 label="Buscar por lista o cliente"
                                 nombre="texto"
+                                opcional
                                 valor={texto}
                                 onChange={(valor) => setTexto(valor as string)}
                                 onEnterKeyUp={(valor) => emitir("filtros_cambiados", { texto: valor })}
@@ -89,12 +95,14 @@ export const MaestroConDetalleListaRegalos = () => {
                             <QDate
                                 label="Desde"
                                 nombre="desde"
+                                opcional
                                 valor={filtros.desde}
                                 onChange={(valor) => emitir("filtros_cambiados", { desde: valor })}
                             />
                             <QDate
                                 label="Hasta"
                                 nombre="hasta"
+                                opcional
                                 valor={filtros.hasta}
                                 onChange={(valor) => emitir("filtros_cambiados", { hasta: valor })}
                             />
