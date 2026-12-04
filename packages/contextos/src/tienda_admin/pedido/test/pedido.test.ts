@@ -94,7 +94,7 @@ describe("[tienda_admin-pedido-02] Filtros y estados", () => {
     test("tienda_admin_pedido_02_cambiar_filtro_vuelve_a_la_primera_pagina", async () => {
         const ctx = contexto(1);
         const criteria = { ...ctx.pedidos.criteria, paginacion: { ...ctx.pedidos.criteria.paginacion, pagina: 3 } };
-        const resultado = await cambiarFiltros({ ...ctx, pedidos: { ...ctx.pedidos, criteria } }, { estado: "PAGADO" });
+        const resultado = await cambiarFiltros({ ...ctx, pedidos: { ...ctx.pedidos, criteria } }, { estado: "PAGADO" }) as ContextoMaestroPedidoTienda;
         expect(resultado.filtros.estado).toBe("PAGADO");
         expect(resultado.pedidos.criteria.paginacion.pagina).toBe(1);
     });
@@ -145,13 +145,13 @@ describe("[tienda_admin-pedido-04] Abrir un pedido por URL", () => {
     });
 
     test("tienda_admin_pedido_04_mantiene_la_seleccion_al_cargar_el_website", async () => {
-        const resultado = await cambiarWebsite(contexto(null, "7"), 1);
+        const resultado = await cambiarWebsite(contexto(null, "7"), 1) as ContextoMaestroPedidoTienda;
         expect(resultado.pedidos.activo).toBe("7");
         expect(resultado.filtros.websiteId).toBe(1);
     });
 
     test("tienda_admin_pedido_04_quita_la_seleccion_al_cambiar_de_website", async () => {
-        const resultado = await cambiarWebsite(contexto(1, "7"), 2);
+        const resultado = await cambiarWebsite(contexto(1, "7"), 2) as ContextoMaestroPedidoTienda;
         expect(resultado.pedidos.activo).toBeUndefined();
     });
 });

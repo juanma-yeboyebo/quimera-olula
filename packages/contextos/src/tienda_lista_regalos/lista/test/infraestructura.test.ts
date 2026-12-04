@@ -44,7 +44,7 @@ describe("[lista_regalos-maestro-01] Lectura del listado", () => {
     test("lista_regalos_maestro_01_pide_la_ruta_con_el_website_en_el_filtro", async () => {
         getQuery.mockResolvedValue({ datos: [], total: 0 });
         await infra.getListasRegalos(
-            { websiteId: 1, texto: "" },
+            { websiteId: 1, texto: "", desde: "", hasta: "" },
             { filtro: [], orden: ["creada", "DESC"], paginacion: { limite: 10, pagina: 1 } },
         );
         expect(getQuery.mock.calls[0][0]).toBe("/tienda_lista_regalos/lista");

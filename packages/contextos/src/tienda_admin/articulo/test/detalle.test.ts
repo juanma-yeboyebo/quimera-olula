@@ -98,7 +98,7 @@ describe("[tienda_admin-articulo-publicacion-01] Refrescar propaga el cambio al 
                 "articulo_cambiado",
                 {
                     id: "A1", referencia: "A1", descripcion: "Camiseta", imagen: null,
-                    publicado: true, visible: false, destacado: true,
+                    publicado: true, visible: false, destacado: true, stock: 0, sinControlStock: false,
                 },
             ],
         ]);

@@ -137,6 +137,7 @@ describe("[cuenta-pedidos-02] Ver más añade la página siguiente", () => {
         errorPedidos: false,
         errorEdicion: null,
         erroresEdicion: {},
+        paises: [],
     };
 
     test("cuenta_pedidos_02_pide_la_pagina_siguiente_y_añade_los_pedidos", async () => {

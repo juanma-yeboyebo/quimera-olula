@@ -53,7 +53,7 @@ describe("[tienda_admin-forma_pago-detalle-01] Guardar el detalle", () => {
 
     test("tienda_admin_forma_pago_detalle_01_con_cambios_llama_a_patch_y_refresca", async () => {
         const f = forma();
-        expect(await d.guardarDatos(f, { nombre: "Tarjeta", descripcion: "", codpago: "CONT", credencialId: "cred_1", orden: 1, activo: false })).toBe(true);
+        expect(await d.guardarDatos(f, { nombre: "Tarjeta", descripcion: "", codpago: "CONT", credencialId: "cred_1", orden: 1, activo: false, destino: "PEDIDO", recibosPagados: true })).toBe(true);
         expect(patchFormaPago).toHaveBeenCalledWith("3", { activo: false });
         expect(getMaquina().ABIERTO.forma_pago_guardada).toEqual([d.refrescarForma]);
     });
