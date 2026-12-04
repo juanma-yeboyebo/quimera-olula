@@ -25,3 +25,12 @@ Las pestañas «Formas de pago» y «Formas de envío» son los maestros con det
 
 <!-- [tienda_admin-configuracion-04] [nueva] -->
 La pestaña «Tiendas», entre «General» y «Formas de pago», muestra un bloque por cada store view del website activo (`store_views` de `GET /tienda_admin/website/<id>`). Cada uno tiene código e idioma de solo lectura, la etiqueta «Por defecto» si lo es, y se editan nombre, URL base, dominio y «Activa». «Activa» está deshabilitado en el store view por defecto. La URL base tiene que empezar por `http://` o `https://` y el nombre no puede quedar vacío; si no, «Guardar» se deshabilita. «Guardar» envía con `PATCH /tienda_admin/website/<id>/storeview/<storeview_id>` solo lo cambiado: la URL sin espacios ni barra final y el dominio vacío como null. Al guardar se recarga el website; si el servidor responde error, se muestra en el diálogo de errores.
+
+<!-- [tienda_admin-configuracion-05] [nueva] -->
+La pestaña «General» tiene un bloque «Pedidos de la web» con «Los carritos generan: Pedido de venta / Venta de TPV» (`destino_carritos` del website, servidor `website-destino-01..04`). El bloque solo sale si el website trae `tpv_disponible`; en la tienda genérica no sale y los carritos generan siempre pedidos. «Guardar» envía `destino_carritos` con el resto de campos de la pestaña. Si el servidor lo rechaza, su motivo sale en el diálogo de errores.
+
+<!-- [tienda_admin-configuracion-06] [nueva] -->
+«Venta de TPV» sale deshabilitada, con el motivo debajo, mientras falte algo de `website-destino-03`: punto de venta, agente, o alguna forma de pago activa con tarjeta de TPV. El motivo lo calcula una función pura de `dominio.ts` con el website y sus formas de pago.
+
+<!-- [tienda_admin-configuracion-07] [nueva] -->
+El bloque «Ventas en tienda (TPV)» (punto de venta y agente) solo sale con destino «Venta de TPV», o mientras se elige ese destino sin guardar.
