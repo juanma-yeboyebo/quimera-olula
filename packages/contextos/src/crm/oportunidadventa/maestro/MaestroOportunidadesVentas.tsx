@@ -1,3 +1,7 @@
+import {
+  filtroResponsablePorDefecto,
+  filtrosResponsable,
+} from "#/crm/comun/componentes/filtro_responsable.tsx";
 import { QBoton } from "@olula/componentes/atomos/qboton.tsx";
 import { useMaquina } from "@olula/componentes/hook/useMaquina.js";
 import { Listado } from "@olula/componentes/maestro/Listado.js";
@@ -136,6 +140,7 @@ export const MaestroOportunidades = () => {
         // Actualizar criteriaInicial para que el Listado sepa cuál es el filtro base
         const filtroNoTerminales: ClausulaFiltro[] = [
           ["estado_id", "in", idsNoTerminales as unknown as string],
+          ...filtroResponsablePorDefecto(),
         ];
 
         const criteriaConFiltro = {
@@ -169,6 +174,7 @@ export const MaestroOportunidades = () => {
               metaTabla={metaTablaOportunidadVenta}
               metaFiltro={{
                 ...getMetaFiltroDefecto(metaTablaOportunidadVenta),
+                ...filtrosResponsable(),
                 estado_id: {
                   id: "estado_id",
                   label: t("oportunidadventa.estado"),

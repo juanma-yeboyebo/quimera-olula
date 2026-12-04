@@ -77,7 +77,7 @@ export const DetalleEstadoOportunidad = ({
 
           <quimera-formulario>
             <QInput label={t("estadoOportunidadVenta.descripcion")} {...uiProps("descripcion")} />
-            <QInput label={t("estadoOportunidadVenta.probabilidad")} {...uiProps("probabilidad")} />
+            <QInput label={t("estadoOportunidadVenta.probabilidad")} autoSeleccion {...uiProps("probabilidad")} />
             <EstadoBaseOportunidad {...uiProps("estadobase")} />
           </quimera-formulario>
 

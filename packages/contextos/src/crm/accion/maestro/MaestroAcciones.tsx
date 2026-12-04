@@ -1,3 +1,8 @@
+import {
+  filtroResponsableMios,
+  filtrosResponsable,
+  REGLA_TODOS_LOS_AGENTES,
+} from "#/crm/comun/componentes/filtro_responsable.tsx";
 import { opcionesEstadoAccion } from "#/crm/comun/valores/estado_accion.ts";
 import { opcionesTipoAccion } from "#/crm/comun/valores/tipo_accion.ts";
 import { QBoton } from "@olula/componentes/atomos/qboton.tsx";
@@ -35,7 +40,12 @@ export const MaestroAcciones = () => {
     criteria.filtro.length > 0 ||
     criteria.orden.toString() !== criteriaDefecto.orden.toString()
       ? criteria
-      : criteriaBaseAcciones;
+      : {
+          ...criteriaBaseAcciones,
+          filtro: puede(REGLA_TODOS_LOS_AGENTES)
+            ? [...criteriaBaseAcciones.filtro, filtroResponsableMios]
+            : criteriaBaseAcciones.filtro,
+        };
 
   const { ctx, emitir } = useMaquina(getMaquina, {
     estado: "INICIAL",
@@ -60,6 +70,7 @@ export const MaestroAcciones = () => {
               metaTabla={metaTablaAccion}
               metaFiltro={{
                 ...getMetaFiltroDefecto(metaTablaAccion),
+                ...filtrosResponsable(),
                 tipo: {
                   id: "tipo",
                   label: t("accion.tipo"),

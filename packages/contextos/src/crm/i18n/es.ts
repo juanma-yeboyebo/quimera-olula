@@ -132,6 +132,9 @@ export const es = {
         estaSeguroDeQueDeseaBorrar: "¿Está seguro de que desea borrar este contacto?",
         nuevoContacto: "Nuevo Contacto",
         activo: "Activo",
+        activos: "Activos",
+        inactivos: "Inactivos",
+        todos: "Todos",
         nombre: "Nombre",
         email: "Email",
         telefono: "Teléfono",
@@ -353,5 +356,12 @@ export const es = {
         priorizadasPorVencimientoYUrgenciaComerc: "Priorizadas por vencimiento y urgencia comercial",
         noHayOportunidadesUrgentesAhoraMismo: "No hay oportunidades urgentes ahora mismo",
         verTodas: "Ver todas",
+    },
+    responsable: {
+        responsable: "Responsable",
+        mios: "Míos",
+        otros: "De los demás",
+        todos: "Todos",
+        agente: "Agente",
     },
 } as const;

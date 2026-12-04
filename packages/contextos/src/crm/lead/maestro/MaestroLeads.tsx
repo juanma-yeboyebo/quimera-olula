@@ -1,3 +1,5 @@
+import { filtrosResponsable } from "#/crm/comun/componentes/filtro_responsable.tsx";
+import { getMetaFiltroDefecto } from "@olula/componentes/maestro/maestroFiltros/MaestroFiltrosActivoControlado.js";
 import { puede } from "@olula/lib/dominio.ts";
 import { QBoton } from "@olula/componentes/atomos/qboton.tsx";
 import { useMaquina } from "@olula/componentes/hook/useMaquina.js";
@@ -40,6 +42,10 @@ export const MaestroLeads = () => {
 
             <Listado<Lead>
               metaTabla={metaTablaLead}
+              metaFiltro={{
+                ...getMetaFiltroDefecto(metaTablaLead),
+                ...filtrosResponsable(),
+              }}
               criteria={ctx.leads.criteria}
               modosDisponibles={["tarjetas"]}
               tarjeta={TarjetaLead}
