@@ -11,6 +11,7 @@ import { SelectorWebsite } from "../../comun/componentes/SelectorWebsite.tsx";
 import { useWebsiteActivo } from "../../comun/website_store.ts";
 import { MaestroConDetalleFormaEnvio } from "../../forma_envio/maestro/MaestroConDetalleFormaEnvio.tsx";
 import { MaestroConDetalleFormaPago } from "../../forma_pago/maestro/MaestroConDetalleFormaPago.tsx";
+import { FormularioStoreView } from "../detalle/FormularioStoreView.tsx";
 import { WebsiteConfiguracion } from "../diseño.ts";
 import {
     cambiosDeEdicion,
@@ -73,6 +74,25 @@ const FormularioWebsite = ({
     );
 };
 
+const StoreViews = ({
+    website,
+    onGuardado,
+}: {
+    website: WebsiteConfiguracion;
+    onGuardado: () => Promise<void>;
+}) => (
+    <div className="ConfiguracionTiendaAdmin-general">
+        {website.storeViews.map((storeView) => (
+            <FormularioStoreView
+                key={storeView.id}
+                websiteId={website.id}
+                storeView={storeView}
+                onGuardado={onGuardado}
+            />
+        ))}
+    </div>
+);
+
 export const ConfiguracionTiendaAdmin = () => {
     const websiteId = useWebsiteActivo();
     const { intentar } = useContext(ContextoError);
@@ -100,6 +120,11 @@ export const ConfiguracionTiendaAdmin = () => {
                         key="tab-general"
                         label="General"
                         children={website && <FormularioWebsite key={website.id} website={website} onGuardado={cargar} />}
+                    />,
+                    <Tab
+                        key="tab-tiendas"
+                        label="Tiendas"
+                        children={website && <StoreViews key={website.id} website={website} onGuardado={cargar} />}
                     />,
                     <Tab key="tab-formas-pago" label="Formas de pago" children={<MaestroConDetalleFormaPago embebido />} />,
                     <Tab key="tab-formas-envio" label="Formas de envío" children={<MaestroConDetalleFormaEnvio embebido />} />,

@@ -6,6 +6,7 @@ Configuración del website activo, con sus formas de pago y de envío en pestañ
 |---|---|---|
 | GET | `/tienda_admin/website/<id>` | datos del website, con `tpv_punto_venta_id`, `tpv_agente_id` y `usuario_notificaciones_id` |
 | PATCH | `/tienda_admin/website/<id>` | body `{tpv_punto_venta_id, tpv_agente_id, usuario_notificaciones_id}` → `{}` |
+| PATCH | `/tienda_admin/website/<id>/storeview/<storeview_id>` | body `{nombre, url_base, dominio, activo}`, solo lo cambiado → `{}` |
 
 <!-- [tienda_admin-configuracion-01] [cambiada] -->
 <!-- antes: una sola página que mostraba además «Envío gratis», «Aviso superior» y «Menú» deshabilitadas con «Disponible próximamente». -->
@@ -21,3 +22,6 @@ Las pestañas «Formas de pago» y «Formas de envío» son los maestros con det
 
 <!-- [tienda_admin-configuracion-02] [x] -->
 «Guardar» está deshabilitado hasta que se cambia algún campo, y envía los tres campos con `PATCH /tienda_admin/website/<id>`. Cada selector se puede vaciar, y entonces se envía null. Al guardar se recarga el website; si el servidor responde error, se muestra en el diálogo de errores y los campos se quedan como estaban.
+
+<!-- [tienda_admin-configuracion-04] [nueva] -->
+La pestaña «Tiendas», entre «General» y «Formas de pago», muestra un bloque por cada store view del website activo (`store_views` de `GET /tienda_admin/website/<id>`). Cada uno tiene código e idioma de solo lectura, la etiqueta «Por defecto» si lo es, y se editan nombre, URL base, dominio y «Activa». «Activa» está deshabilitado en el store view por defecto. La URL base tiene que empezar por `http://` o `https://` y el nombre no puede quedar vacío; si no, «Guardar» se deshabilita. «Guardar» envía con `PATCH /tienda_admin/website/<id>/storeview/<storeview_id>` solo lo cambiado: la URL sin espacios ni barra final y el dominio vacío como null. Al guardar se recarga el website; si el servidor responde error, se muestra en el diálogo de errores.
